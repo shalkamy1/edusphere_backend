@@ -2,111 +2,67 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\Course\StoreCourseRequest;
+use App\Http\Requests\Course\UpdateCourseRequest;
+use App\Http\Resources\CourseResource;
 use App\Models\Course;
-use Illuminate\Http\Request;
+use App\Services\CourseService;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Validation\Rule;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class CourseController extends Controller
 {
+    public function __construct(
+        private CourseService $courseService
+    ) {}
+
     /**
      * Display a listing of courses.
      */
-    public function index(Request $request): JsonResponse
+    public function index(Request $request): AnonymousResourceCollection
     {
-        $query = Course::query();
+        $courses = $this->courseService->list(
+            filters: $request->only(['search', 'credit_hours']),
+            perPage: $request->integer('per_page', 15)
+        );
 
-        // Search by title or code
-        if ($request->has('search')) {
-            $search = $request->search;
-            $query->where(function ($q) use ($search) {
-                $q->where('title', 'like', "%{$search}%")
-                  ->orWhere('code', 'like', "%{$search}%");
-            });
-        }
-
-        // Filter by credit hours
-        if ($request->has('credit_hours')) {
-            $query->where('credit_hours', $request->credit_hours);
-        }
-
-        $courses = $query->with(['prerequisites', 'materials'])
-                         ->paginate($request->get('per_page', 15));
-
-        return response()->json([
-            'success' => true,
-            'data' => $courses,
-        ]);
+        return CourseResource::collection($courses);
     }
 
     /**
      * Store a newly created course.
      */
-    public function store(Request $request): JsonResponse
+    public function store(StoreCourseRequest $request): JsonResponse
     {
-        $validated = $request->validate([
-            'code' => 'required|string|max:20|unique:courses,code',
-            'title' => 'required|string|max:255',
-            'description' => 'nullable|string',
-            'credit_hours' => 'required|integer|min:1|max:6',
-            'prerequisites' => 'nullable|array',
-            'prerequisites.*' => 'exists:courses,id',
-        ]);
-
-        $course = Course::create($validated);
-
-        if (isset($validated['prerequisites'])) {
-            $course->prerequisites()->sync($validated['prerequisites']);
-        }
-
-        $course->load('prerequisites');
+        $course = $this->courseService->create($request->validated());
 
         return response()->json([
             'success' => true,
             'message' => 'Course created successfully',
-            'data' => $course,
+            'data' => CourseResource::make($course),
         ], 201);
     }
 
     /**
      * Display the specified course.
      */
-    public function show(Course $course): JsonResponse
+    public function show(Course $course): CourseResource
     {
-        $course->load(['prerequisites', 'requiredFor', 'materials', 'teachers', 'students']);
-
-        return response()->json([
-            'success' => true,
-            'data' => $course,
-        ]);
+        return CourseResource::make($this->courseService->find($course));
     }
 
     /**
      * Update the specified course.
      */
-    public function update(Request $request, Course $course): JsonResponse
+    public function update(UpdateCourseRequest $request, Course $course): JsonResponse
     {
-        $validated = $request->validate([
-            'code' => ['sometimes', 'string', 'max:20', Rule::unique('courses')->ignore($course->id)],
-            'title' => 'sometimes|string|max:255',
-            'description' => 'nullable|string',
-            'credit_hours' => 'sometimes|integer|min:1|max:6',
-            'prerequisites' => 'nullable|array',
-            'prerequisites.*' => 'exists:courses,id',
-        ]);
-
-        $course->update($validated);
-
-        if (isset($validated['prerequisites'])) {
-            $course->prerequisites()->sync($validated['prerequisites']);
-        }
-
-        $course->load('prerequisites');
+        $course = $this->courseService->update($course, $request->validated());
 
         return response()->json([
             'success' => true,
             'message' => 'Course updated successfully',
-            'data' => $course,
+            'data' => CourseResource::make($course),
         ]);
     }
 
@@ -115,7 +71,9 @@ class CourseController extends Controller
      */
     public function destroy(Course $course): JsonResponse
     {
-        $course->delete();
+        $this->authorize('delete', $course);
+        
+        $this->courseService->delete($course);
 
         return response()->json([
             'success' => true,

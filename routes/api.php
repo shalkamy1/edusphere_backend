@@ -12,30 +12,101 @@ use App\Http\Controllers\StudentCourseController;
 use App\Http\Controllers\StudentPhoneController;
 use App\Http\Controllers\StudentRequestController;
 use App\Http\Controllers\TeacherCourseController;
+use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\Admin\RoleController;
+use App\Http\Controllers\Admin\PermissionController;
+use App\Http\Controllers\Admin\RolePermissionController;
+use App\Http\Controllers\Admin\UserRoleController;
+use App\Http\Controllers\Student\CourseRegistrationController;
 
 /*
 |--------------------------------------------------------------------------
-| API Routes
+| Authentication Routes
+|--------------------------------------------------------------------------
+*/
+
+Route::post('/register', [RegisteredUserController::class, 'store']);
+Route::post('/login', [AuthenticatedSessionController::class, 'store']);
+Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
+    ->middleware('auth:sanctum');
+
+/*
+|--------------------------------------------------------------------------
+| API v1 Routes
 |--------------------------------------------------------------------------
 |
-| Here is where you can register API routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "api" middleware group. Make something great!
+| All API routes are prefixed with /v1 for versioning support.
+| This allows future breaking changes to be introduced via /v2.
 |
 */
 
-Route::middleware(['auth:sanctum'])->get('/user', function (Request $request) {
-    return $request->user();
-});
+Route::prefix('v1')->group(function () {
 
-// Resource Routes
-Route::apiResource('users', UserController::class);
-Route::apiResource('students', StudentController::class);
-Route::apiResource('faculty-members', FacultyMemberController::class);
-Route::apiResource('student-affairs', StudentAffairController::class);
-Route::apiResource('courses', CourseController::class);
-Route::apiResource('course-materials', CourseMaterialController::class);
-Route::apiResource('student-courses', StudentCourseController::class);
-Route::apiResource('student-phones', StudentPhoneController::class);
-Route::apiResource('student-requests', StudentRequestController::class);
-Route::apiResource('teacher-courses', TeacherCourseController::class);
+    /*
+    |--------------------------------------------------------------------------
+    | Current User Route
+    |--------------------------------------------------------------------------
+    */
+
+    Route::middleware(['auth:sanctum'])->get('/user', function (Request $request) {
+        return $request->user();
+    });
+
+    /*
+    |--------------------------------------------------------------------------
+    | Resource Routes
+    |--------------------------------------------------------------------------
+    */
+
+    Route::middleware(['auth:sanctum'])->group(function () {
+        Route::apiResource('users', UserController::class);
+        Route::apiResource('students', StudentController::class);
+        Route::apiResource('faculty-members', FacultyMemberController::class);
+        Route::apiResource('student-affairs', StudentAffairController::class);
+        Route::apiResource('courses', CourseController::class);
+        Route::apiResource('course-materials', CourseMaterialController::class);
+        Route::apiResource('student-courses', StudentCourseController::class);
+        Route::apiResource('student-phones', StudentPhoneController::class);
+        Route::apiResource('student-requests', StudentRequestController::class);
+        Route::apiResource('teacher-courses', TeacherCourseController::class);
+    });
+
+    /*
+    |--------------------------------------------------------------------------
+    | Student Registration Routes
+    |--------------------------------------------------------------------------
+    */
+
+    Route::prefix('student')
+        ->middleware(['auth:sanctum', 'role:student'])
+        ->group(function () {
+            Route::get('/registration/courses', [CourseRegistrationController::class, 'availableCourses']);
+            Route::post('/registration/register', [CourseRegistrationController::class, 'register']);
+        });
+
+    /*
+    |--------------------------------------------------------------------------
+    | Admin Routes
+    |--------------------------------------------------------------------------
+    */
+
+    Route::prefix('admin')
+        ->middleware(['auth:sanctum', 'role:admin'])
+        ->group(function () {
+            // Role Management
+            Route::apiResource('roles', RoleController::class);
+
+            // Permission Management
+            Route::apiResource('permissions', PermissionController::class);
+
+            // Role-Permission Sync
+            Route::get('roles/{role}/permissions', [RolePermissionController::class, 'index']);
+            Route::post('roles/{role}/permissions', [RolePermissionController::class, 'sync']);
+
+            // User Role Assignment
+            Route::get('users/{user}/roles', [UserRoleController::class, 'show']);
+            Route::post('users/{user}/roles', [UserRoleController::class, 'assign']);
+            Route::delete('users/{user}/roles/{role}', [UserRoleController::class, 'revoke']);
+        });
+});
