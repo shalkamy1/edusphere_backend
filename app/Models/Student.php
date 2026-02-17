@@ -39,16 +39,7 @@ class Student extends Model
         return $this->hasMany(StudentRequest::class);
     }
 
-    // Many-to-Many: Student has many Courses through StudentCourse
-    public function courses()
-    {
-        return $this->belongsToMany(Course::class, 'student_courses')
-            ->using(StudentCourse::class)
-            ->withPivot(['attendance', 'status', 'grade', 'registered_at'])
-            ->withTimestamps();
-    }
-
-    // One-to-Many: Student has many StudentCourses
+    // One-to-Many: Student has many registrations (StudentCourses)
     public function studentCourses()
     {
         return $this->hasMany(StudentCourse::class);

@@ -20,7 +20,7 @@ class RegisterForCourseRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'course_id' => 'required|integer|exists:courses,id',
+            'teacher_course_id' => 'required|integer|exists:teacher_courses,id',
         ];
     }
 
@@ -30,8 +30,8 @@ class RegisterForCourseRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'course_id.required' => 'Please select a course to register for.',
-            'course_id.exists' => 'The selected course does not exist.',
+            'teacher_course_id.required' => 'Please select a course section to register for.',
+            'teacher_course_id.exists' => 'The selected course section does not exist.',
         ];
     }
 }

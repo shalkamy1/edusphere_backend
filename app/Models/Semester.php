@@ -47,4 +47,10 @@ class Semester extends Model
             && $today->gte($this->registration_start_date)
             && $today->lte($this->registration_end_date);
     }
+
+    // One-to-Many: Semester has many TeacherCourses (course offerings)
+    public function teacherCourses()
+    {
+        return $this->hasMany(TeacherCourse::class);
+    }
 }

@@ -91,6 +91,6 @@ class CourseService
      */
     public function find(Course $course): Course
     {
-        return $course->load(['prerequisites', 'requiredFor', 'materials', 'teachers', 'students']);
+        return $course->load(['prerequisites', 'requiredFor', 'materials', 'teachers', 'teacherCourses.semester']);
     }
 }

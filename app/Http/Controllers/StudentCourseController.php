@@ -14,21 +14,28 @@ class StudentCourseController extends Controller
      */
     public function index(Request $request): JsonResponse
     {
-        $query = StudentCourse::with(['student.user', 'course']);
+        $query = StudentCourse::with(['student.user', 'teacherCourse.course', 'teacherCourse.teacher.user', 'teacherCourse.semester']);
 
         // Filter by student
         if ($request->has('student_id')) {
             $query->where('student_id', $request->student_id);
         }
 
-        // Filter by course
-        if ($request->has('course_id')) {
-            $query->where('course_id', $request->course_id);
+        // Filter by teacher_course
+        if ($request->has('teacher_course_id')) {
+            $query->where('teacher_course_id', $request->teacher_course_id);
         }
 
         // Filter by status
         if ($request->has('status')) {
             $query->where('status', $request->status);
+        }
+
+        // Filter by semester (through teacher_course)
+        if ($request->has('semester_id')) {
+            $query->whereHas('teacherCourse', function ($q) use ($request) {
+                $q->where('semester_id', $request->semester_id);
+            });
         }
 
         $studentCourses = $query->paginate($request->get('per_page', 15));
@@ -46,33 +53,32 @@ class StudentCourseController extends Controller
     {
         $validated = $request->validate([
             'student_id' => 'required|exists:students,id',
-            'course_id' => 'required|exists:courses,id',
-            'attendance' => 'nullable|integer|min:0|max:100',
+            'teacher_course_id' => 'required|exists:teacher_courses,id',
             'status' => 'required|string|in:enrolled,completed,dropped,failed',
             'grade' => 'nullable|numeric|min:0|max:100',
             'registered_at' => 'nullable|date',
         ]);
 
-        // Check if already enrolled
+        // Check if already enrolled in this section
         $exists = StudentCourse::where('student_id', $validated['student_id'])
-                               ->where('course_id', $validated['course_id'])
+                               ->where('teacher_course_id', $validated['teacher_course_id'])
                                ->exists();
 
         if ($exists) {
             return response()->json([
                 'success' => false,
-                'message' => 'Student is already enrolled in this course',
+                'message' => 'Student is already enrolled in this section.',
             ], 422);
         }
 
         $validated['registered_at'] = $validated['registered_at'] ?? now();
 
         $studentCourse = StudentCourse::create($validated);
-        $studentCourse->load(['student.user', 'course']);
+        $studentCourse->load(['student.user', 'teacherCourse.course', 'teacherCourse.teacher.user']);
 
         return response()->json([
             'success' => true,
-            'message' => 'Student enrolled in course successfully',
+            'message' => 'Student enrolled in section successfully.',
             'data' => $studentCourse,
         ], 201);
     }
@@ -82,7 +88,7 @@ class StudentCourseController extends Controller
      */
     public function show(StudentCourse $studentCourse): JsonResponse
     {
-        $studentCourse->load(['student.user', 'course']);
+        $studentCourse->load(['student.user', 'teacherCourse.course', 'teacherCourse.teacher.user', 'teacherCourse.semester']);
 
         return response()->json([
             'success' => true,
@@ -96,7 +102,6 @@ class StudentCourseController extends Controller
     public function update(Request $request, StudentCourse $studentCourse): JsonResponse
     {
         $validated = $request->validate([
-            'attendance' => 'sometimes|integer|min:0|max:100',
             'status' => 'sometimes|string|in:enrolled,completed,dropped,failed',
             'grade' => 'nullable|numeric|min:0|max:100',
         ]);
@@ -105,7 +110,7 @@ class StudentCourseController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Student course updated successfully',
+            'message' => 'Student course updated successfully.',
             'data' => $studentCourse,
         ]);
     }
@@ -119,7 +124,7 @@ class StudentCourseController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Student course enrollment deleted successfully',
+            'message' => 'Student course enrollment deleted successfully.',
         ]);
     }
 }

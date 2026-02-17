@@ -9,11 +9,16 @@ use Illuminate\Http\JsonResponse;
 class TeacherCourseController extends Controller
 {
     /**
-     * Display a listing of teacher courses.
+     * Display a listing of teacher courses (sections).
      */
     public function index(Request $request): JsonResponse
     {
-        $query = TeacherCourse::with(['teacher.user', 'course']);
+        $query = TeacherCourse::with(['teacher.user', 'course', 'semester']);
+
+        // Filter by semester
+        if ($request->has('semester_id')) {
+            $query->where('semester_id', $request->semester_id);
+        }
 
         // Filter by teacher
         if ($request->has('teacher_id')) {
@@ -39,34 +44,36 @@ class TeacherCourseController extends Controller
     }
 
     /**
-     * Store a newly created teacher course assignment.
+     * Store a newly created teacher course assignment (section).
      */
     public function store(Request $request): JsonResponse
     {
         $validated = $request->validate([
+            'semester_id' => 'required|exists:semesters,id',
             'teacher_id' => 'required|exists:faculty_members,id',
             'course_id' => 'required|exists:courses,id',
-            'schedule' => 'required|date_format:H:i',
+            'schedule' => 'nullable|date_format:H:i',
             'capacity' => 'required|integer|min:1',
-            'session_type' => 'required|string|in:lecture,lab,tutorial',
+            'session_type' => 'required|string|in:lecture,lab,tutorial,seminar',
+            'section' => 'nullable|string|max:10',
         ]);
 
         $teacherCourse = TeacherCourse::create($validated);
-        $teacherCourse->load(['teacher.user', 'course']);
+        $teacherCourse->load(['teacher.user', 'course', 'semester']);
 
         return response()->json([
             'success' => true,
-            'message' => 'Teacher assigned to course successfully',
+            'message' => 'Section created successfully.',
             'data' => $teacherCourse,
         ], 201);
     }
 
     /**
-     * Display the specified teacher course.
+     * Display the specified section.
      */
     public function show(TeacherCourse $teacherCourse): JsonResponse
     {
-        $teacherCourse->load(['teacher.user', 'course']);
+        $teacherCourse->load(['teacher.user', 'course', 'semester', 'studentCourses.student.user']);
 
         return response()->json([
             'success' => true,
@@ -75,27 +82,28 @@ class TeacherCourseController extends Controller
     }
 
     /**
-     * Update the specified teacher course.
+     * Update the specified section.
      */
     public function update(Request $request, TeacherCourse $teacherCourse): JsonResponse
     {
         $validated = $request->validate([
-            'schedule' => 'sometimes|date_format:H:i',
+            'schedule' => 'sometimes|nullable|date_format:H:i',
             'capacity' => 'sometimes|integer|min:1',
-            'session_type' => 'sometimes|string|in:lecture,lab,tutorial',
+            'session_type' => 'sometimes|string|in:lecture,lab,tutorial,seminar',
+            'section' => 'sometimes|nullable|string|max:10',
         ]);
 
         $teacherCourse->update($validated);
 
         return response()->json([
             'success' => true,
-            'message' => 'Teacher course updated successfully',
+            'message' => 'Section updated successfully.',
             'data' => $teacherCourse,
         ]);
     }
 
     /**
-     * Remove the specified teacher course.
+     * Remove the specified section.
      */
     public function destroy(TeacherCourse $teacherCourse): JsonResponse
     {
@@ -103,7 +111,7 @@ class TeacherCourseController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Teacher course assignment deleted successfully',
+            'message' => 'Section deleted successfully.',
         ]);
     }
 }

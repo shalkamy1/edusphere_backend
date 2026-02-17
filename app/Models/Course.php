@@ -20,21 +20,11 @@ class Course extends Model
         'credit_hours' => 'integer',
     ];
 
-    // Many-to-Many: Course has many Students through StudentCourse
-    public function students()
-    {
-        return $this->belongsToMany(Student::class, 'student_courses')
-            ->using(StudentCourse::class)
-            ->withPivot(['attendance', 'status', 'grade', 'registered_at'])
-            ->withTimestamps();
-    }
-
     // Many-to-Many: Course has many FacultyMembers through TeacherCourse
     public function teachers()
     {
         return $this->belongsToMany(FacultyMember::class, 'teacher_courses', 'course_id', 'teacher_id')
-            ->using(TeacherCourse::class)
-            ->withPivot(['schedule', 'capacity', 'session_type'])
+            ->withPivot(['semester_id', 'schedule', 'capacity', 'session_type', 'section'])
             ->withTimestamps();
     }
 
@@ -44,13 +34,7 @@ class Course extends Model
         return $this->hasMany(CourseMaterial::class);
     }
 
-    // One-to-Many: Course has many StudentCourses
-    public function studentCourses()
-    {
-        return $this->hasMany(StudentCourse::class);
-    }
-
-    // One-to-Many: Course has many TeacherCourses
+    // One-to-Many: Course has many TeacherCourses (offerings)
     public function teacherCourses()
     {
         return $this->hasMany(TeacherCourse::class);

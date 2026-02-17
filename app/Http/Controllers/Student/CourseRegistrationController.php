@@ -3,12 +3,14 @@
 namespace App\Http\Controllers\Student;
 
 use App\Exceptions\Registration\AlreadyRegisteredException;
+use App\Exceptions\Registration\CapacityExceededException;
 use App\Exceptions\Registration\PrerequisiteNotSatisfiedException;
 use App\Exceptions\Registration\RegistrationPeriodClosedException;
 use App\Exceptions\Registration\ScheduleConflictException;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Student\RegisterForCourseRequest;
-use App\Models\Course;
+use App\Models\Semester;
+use App\Models\TeacherCourse;
 use App\Services\StudentCourseRegistrationService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -20,69 +22,101 @@ class CourseRegistrationController extends Controller
     ) {}
 
     /**
-     * Get all courses the student can register for (with eligibility check).
+     * List available course sections for the active semester with eligibility.
      */
     public function availableCourses(Request $request): JsonResponse
     {
         $studentId = $request->user()->student->id;
 
-        // Get all courses with prerequisites and teacher schedules
-        $courses = Course::with(['prerequisites:id,code,title', 'teacherCourses:id,course_id,schedule,session_type'])
+        $activeSemester = Semester::active()->first();
+
+        if (!$activeSemester) {
+            return response()->json([
+                'success' => false,
+                'message' => 'No active semester found.',
+            ], 404);
+        }
+
+        // Get all sections offered this semester
+        $sections = TeacherCourse::with([
+                'course:id,code,title,credit_hours,description',
+                'course.prerequisites:id,code,title',
+                'teacher.user:id,name',
+            ])
+            ->where('semester_id', $activeSemester->id)
             ->get();
 
-        $availableCourses = $courses->map(function ($course) use ($studentId) {
-            $eligibility = $this->registrationService->canRegister($studentId, $course->id);
+        $availableSections = $sections->map(function ($section) use ($studentId) {
+            $eligibility = $this->registrationService->canRegister($studentId, $section->id);
 
             return [
-                'id' => $course->id,
-                'code' => $course->code,
-                'title' => $course->title,
-                'credit_hours' => $course->credit_hours,
-                'description' => $course->description,
-                'prerequisites' => $course->prerequisites->map(fn($p) => [
-                    'id' => $p->id,
-                    'code' => $p->code,
-                    'title' => $p->title,
-                ]),
-                'schedules' => $course->teacherCourses->map(fn($tc) => [
-                    'schedule' => $tc->schedule,
-                    'session_type' => $tc->session_type,
-                ]),
+                'teacher_course_id' => $section->id,
+                'course' => [
+                    'id' => $section->course->id,
+                    'code' => $section->course->code,
+                    'title' => $section->course->title,
+                    'credit_hours' => $section->course->credit_hours,
+                    'description' => $section->course->description,
+                    'prerequisites' => $section->course->prerequisites->map(fn($p) => [
+                        'id' => $p->id,
+                        'code' => $p->code,
+                        'title' => $p->title,
+                    ]),
+                ],
+                'teacher' => $section->teacher?->user ? [
+                    'id' => $section->teacher->id,
+                    'name' => $section->teacher->user->name,
+                ] : null,
+                'schedule' => $section->schedule,
+                'session_type' => $section->session_type,
+                'section' => $section->section,
+                'capacity' => $section->capacity,
+                'enrolled_count' => $section->enrolledCount(),
                 'can_register' => $eligibility['canRegister'],
                 'validation_errors' => $eligibility['errors'],
             ];
         });
 
-        // Optionally filter only eligible courses
+        // Optionally filter only eligible sections
         $onlyEligible = $request->boolean('only_eligible', false);
         if ($onlyEligible) {
-            $availableCourses = $availableCourses->filter(fn($c) => $c['can_register']);
+            $availableSections = $availableSections->filter(fn($s) => $s['can_register']);
         }
 
         return response()->json([
             'success' => true,
-            'data' => $availableCourses->values(),
+            'data' => [
+                'semester' => [
+                    'id' => $activeSemester->id,
+                    'name' => $activeSemester->name,
+                ],
+                'sections' => $availableSections->values(),
+            ],
         ]);
     }
 
     /**
-     * Register the authenticated student for a course.
+     * Register the authenticated student in a course section.
      */
     public function register(RegisterForCourseRequest $request): JsonResponse
     {
-        // Get student ID from the authenticated user's student record
         $studentId = $request->user()->student->id;
-        $courseId = $request->validated('course_id');
+        $teacherCourseId = $request->validated('teacher_course_id');
 
         try {
-            $enrollment = $this->registrationService->register($studentId, $courseId);
+            $enrollment = $this->registrationService->register($studentId, $teacherCourseId);
+
+            $enrollment->load('teacherCourse.course', 'teacherCourse.semester');
 
             return response()->json([
                 'success' => true,
-                'message' => 'Successfully registered for the course.',
+                'message' => 'Successfully registered for the course section.',
                 'data' => [
                     'enrollment_id' => $enrollment->id,
-                    'course_id' => $enrollment->course_id,
+                    'teacher_course_id' => $enrollment->teacher_course_id,
+                    'course_code' => $enrollment->teacherCourse->course->code,
+                    'course_title' => $enrollment->teacherCourse->course->title,
+                    'semester' => $enrollment->teacherCourse->semester->name,
                     'status' => $enrollment->status,
                     'registered_at' => $enrollment->registered_at,
                 ],
@@ -116,22 +150,29 @@ class CourseRegistrationController extends Controller
                 'error' => 'schedule_conflict',
                 'message' => $e->getMessage(),
             ], 409);
+
+        } catch (CapacityExceededException $e) {
+            return response()->json([
+                'success' => false,
+                'error' => 'capacity_exceeded',
+                'message' => $e->getMessage(),
+            ], 409);
         }
     }
 
     /**
-     * Check if the student can register for a course (pre-validation).
+     * Check if the student can register for a section (pre-validation).
      */
     public function checkEligibility(Request $request): JsonResponse
     {
         $request->validate([
-            'course_id' => 'required|integer|exists:courses,id',
+            'teacher_course_id' => 'required|integer|exists:teacher_courses,id',
         ]);
 
         $studentId = $request->user()->student->id;
-        $courseId = $request->input('course_id');
+        $teacherCourseId = $request->input('teacher_course_id');
 
-        $result = $this->registrationService->canRegister($studentId, $courseId);
+        $result = $this->registrationService->canRegister($studentId, $teacherCourseId);
 
         return response()->json([
             'eligible' => $result['canRegister'],

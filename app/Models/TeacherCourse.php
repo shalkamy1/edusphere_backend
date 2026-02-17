@@ -3,38 +3,69 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\Pivot;
+use Illuminate\Database\Eloquent\Model;
 
-class TeacherCourse extends Pivot
+class TeacherCourse extends Model
 {
     use HasFactory;
 
     protected $table = 'teacher_courses';
 
-    public $incrementing = true;
-
     protected $fillable = [
+        'semester_id',
         'teacher_id',
         'course_id',
         'schedule',
         'capacity',
         'session_type',
+        'section',
     ];
 
     protected $casts = [
         'schedule' => 'datetime:H:i',
         'capacity' => 'integer',
+        'semester_id' => 'integer',
     ];
 
-    // Many-to-One: TeacherCourse belongs to FacultyMember
+    // ── Relationships ──────────────────────────────────
+
+    /** Semester this offering belongs to */
+    public function semester()
+    {
+        return $this->belongsTo(Semester::class);
+    }
+
+    /** Faculty member teaching this section */
     public function teacher()
     {
         return $this->belongsTo(FacultyMember::class, 'teacher_id');
     }
 
-    // Many-to-One: TeacherCourse belongs to Course
+    /** Course catalog entry */
     public function course()
     {
         return $this->belongsTo(Course::class);
+    }
+
+    /** Student registrations in this section */
+    public function studentCourses()
+    {
+        return $this->hasMany(StudentCourse::class);
+    }
+
+    // ── Accessors / Helpers ────────────────────────────
+
+    /** Number of currently enrolled students */
+    public function enrolledCount(): int
+    {
+        return $this->studentCourses()
+            ->where('status', 'enrolled')
+            ->count();
+    }
+
+    /** Whether the section still has capacity */
+    public function hasAvailableCapacity(): bool
+    {
+        return $this->enrolledCount() < $this->capacity;
     }
 }

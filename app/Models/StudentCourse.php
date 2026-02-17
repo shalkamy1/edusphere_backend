@@ -3,40 +3,39 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\Pivot;
+use Illuminate\Database\Eloquent\Model;
 
-class StudentCourse extends Pivot
+class StudentCourse extends Model
 {
     use HasFactory;
 
     protected $table = 'student_courses';
 
-    public $incrementing = true;
-
     protected $fillable = [
         'student_id',
-        'course_id',
-        'attendance',
+        'teacher_course_id',
         'status',
         'grade',
         'registered_at',
     ];
 
     protected $casts = [
-        'attendance' => 'integer',
         'grade' => 'decimal:2',
         'registered_at' => 'datetime',
+        'teacher_course_id' => 'integer',
     ];
 
-    // Many-to-One: StudentCourse belongs to Student
+    // ── Relationships ──────────────────────────────────
+
+    /** Student who registered */
     public function student()
     {
         return $this->belongsTo(Student::class);
     }
 
-    // Many-to-One: StudentCourse belongs to Course
-    public function course()
+    /** The specific section / course offering */
+    public function teacherCourse()
     {
-        return $this->belongsTo(Course::class);
+        return $this->belongsTo(TeacherCourse::class);
     }
 }
