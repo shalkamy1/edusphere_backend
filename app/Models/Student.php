@@ -14,11 +14,13 @@ class Student extends Model
         'credit_hours',
         'program',
         'level',
+        'is_honor_eligible',
     ];
 
     protected $casts = [
-        'credit_hours' => 'integer',
-        'level' => 'integer',
+        'credit_hours'      => 'integer',
+        'level'             => 'integer',
+        'is_honor_eligible' => 'boolean',
     ];
 
     // One-to-One: Student belongs to User

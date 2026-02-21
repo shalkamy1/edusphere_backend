@@ -53,6 +53,12 @@ class TeacherCourse extends Model
         return $this->hasMany(StudentCourse::class);
     }
 
+    /** Grade breakdown components defined for this offering */
+    public function gradeComponents()
+    {
+        return $this->hasMany(GradeComponent::class);
+    }
+
     // ── Accessors / Helpers ────────────────────────────
 
     /** Number of currently enrolled students */

@@ -11,6 +11,7 @@ use App\Models\Semester;
 use App\Models\Student;
 use App\Models\StudentCourse;
 use App\Models\TeacherCourse;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 class StudentCourseRegistrationService
@@ -223,5 +224,62 @@ class StudentCourseRegistrationService
             'canRegister' => empty($errors),
             'errors' => $errors,
         ];
+    }
+
+    /**
+     * Get all course sections a student is allowed to register for
+     * in the active semester (prerequisites met, no schedule conflict,
+     * capacity available, not already enrolled).
+     *
+     * @param int $studentId
+     * @return array{semester: Semester|null, sections: Collection}
+     */
+    public function getAvailableCoursesForStudent(int $studentId): array
+    {
+        $activeSemester = Semester::active()->first();
+
+        if (!$activeSemester) {
+            return ['semester' => null, 'sections' => collect()];
+        }
+
+        $sections = TeacherCourse::with([
+                'course:id,code,title,credit_hours,description',
+                'course.prerequisites:id,code,title',
+                'teacher.user:id,name',
+            ])
+            ->where('semester_id', $activeSemester->id)
+            ->get();
+
+        $available = $sections->filter(function ($section) use ($studentId) {
+            $result = $this->canRegister($studentId, $section->id);
+            return $result['canRegister'];
+        })->map(function ($section) {
+            return [
+                'teacher_course_id' => $section->id,
+                'course' => [
+                    'id' => $section->course->id,
+                    'code' => $section->course->code,
+                    'title' => $section->course->title,
+                    'credit_hours' => $section->course->credit_hours,
+                    'description' => $section->course->description,
+                    'prerequisites' => $section->course->prerequisites->map(fn($p) => [
+                        'id' => $p->id,
+                        'code' => $p->code,
+                        'title' => $p->title,
+                    ]),
+                ],
+                'teacher' => $section->teacher?->user ? [
+                    'id' => $section->teacher->id,
+                    'name' => $section->teacher->user->name,
+                ] : null,
+                'schedule' => $section->schedule,
+                'session_type' => $section->session_type,
+                'section' => $section->section,
+                'capacity' => $section->capacity,
+                'enrolled_count' => $section->enrolledCount(),
+            ];
+        })->values();
+
+        return ['semester' => $activeSemester, 'sections' => $available];
     }
 }

@@ -55,7 +55,9 @@ class StudentCourseController extends Controller
             'student_id' => 'required|exists:students,id',
             'teacher_course_id' => 'required|exists:teacher_courses,id',
             'status' => 'required|string|in:enrolled,completed,dropped,failed',
-            'grade' => 'nullable|numeric|min:0|max:100',
+            'total_score' => 'nullable|numeric|min:0|max:100',
+            'letter_grade' => 'nullable|string|max:3',
+            'grade_points' => 'nullable|numeric|min:0|max:4',
             'registered_at' => 'nullable|date',
         ]);
 
@@ -103,7 +105,9 @@ class StudentCourseController extends Controller
     {
         $validated = $request->validate([
             'status' => 'sometimes|string|in:enrolled,completed,dropped,failed',
-            'grade' => 'nullable|numeric|min:0|max:100',
+            'total_score' => 'nullable|numeric|min:0|max:100',
+            'letter_grade' => 'nullable|string|max:3',
+            'grade_points' => 'nullable|numeric|min:0|max:4',
         ]);
 
         $studentCourse->update($validated);

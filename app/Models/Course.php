@@ -14,11 +14,29 @@ class Course extends Model
         'code',
         'description',
         'title',
+        'has_lab',
+        'exam_duration_override',
     ];
 
     protected $casts = [
-        'credit_hours' => 'integer',
+        'credit_hours'           => 'integer',
+        'has_lab'                => 'boolean',
+        'exam_duration_override' => 'integer',
     ];
+
+    // ── Accessors ─────────────────────────────────────
+
+    /**
+     * Written exam duration in minutes.
+     * Priority: Faculty Council override > credit-hours rule.
+     *   - 2 credit-hours → 60 min
+     *   - otherwise      → 120 min
+     */
+    public function getExamDurationAttribute(): int
+    {
+        return $this->exam_duration_override
+            ?? ($this->credit_hours == 2 ? 60 : 120);
+    }
 
     // Many-to-Many: Course has many FacultyMembers through TeacherCourse
     public function teachers()

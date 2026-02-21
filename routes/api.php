@@ -19,6 +19,8 @@ use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\RolePermissionController;
 use App\Http\Controllers\Admin\UserRoleController;
 use App\Http\Controllers\Student\CourseRegistrationController;
+use App\Http\Controllers\GradeComponentController;
+use App\Http\Controllers\GradeController;
 
 /*
 |--------------------------------------------------------------------------
@@ -70,6 +72,41 @@ Route::prefix('v1')->group(function () {
         Route::apiResource('student-phones', StudentPhoneController::class);
         Route::apiResource('student-requests', StudentRequestController::class);
         Route::apiResource('teacher-courses', TeacherCourseController::class);
+
+        // Available courses for a specific student (prerequisite + schedule check)
+        Route::get('students/{student}/available-courses', [CourseRegistrationController::class, 'availableCoursesForStudent']);
+
+        /*
+        |----------------------------------------------------------------------
+        | Grade Components (nested under teacher-courses)
+        |----------------------------------------------------------------------
+        */
+        Route::get('teacher-courses/{teacher_course}/grade-components', [GradeComponentController::class, 'index']);
+        Route::post('teacher-courses/{teacher_course}/grade-components', [GradeComponentController::class, 'store']);
+        Route::get('teacher-courses/{teacher_course}/grade-components/validate', [GradeComponentController::class, 'validateWeights']);
+        Route::put('grade-components/{grade_component}', [GradeComponentController::class, 'update']);
+        Route::delete('grade-components/{grade_component}', [GradeComponentController::class, 'destroy']);
+
+        /*
+        |----------------------------------------------------------------------
+        | Score Entry & Grading
+        |----------------------------------------------------------------------
+        */
+        Route::post('grades', [GradeController::class, 'store']);
+        Route::post('grades/bulk', [GradeController::class, 'bulkStore']);
+        Route::get('student-courses/{student_course}/grades', [GradeController::class, 'showStudentGrades']);
+        Route::post('student-courses/{student_course}/finalize', [GradeController::class, 'finalize']);
+
+        /*
+        |----------------------------------------------------------------------
+        | GPA, CGPA, Transcript, Graduation
+        |----------------------------------------------------------------------
+        */
+        Route::get('students/{student}/gpa/{semester}', [GradeController::class, 'semesterGpa']);
+        Route::get('students/{student}/cgpa', [GradeController::class, 'cgpa']);
+        Route::get('students/{student}/transcript', [GradeController::class, 'transcript']);
+        Route::get('students/{student}/graduation-percentage', [GradeController::class, 'graduationPercentage']);
+        Route::get('students/{student}/honor-status', [GradeController::class, 'honorStatus']);
     });
 
     /*

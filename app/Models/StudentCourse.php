@@ -15,13 +15,16 @@ class StudentCourse extends Model
         'student_id',
         'teacher_course_id',
         'status',
-        'grade',
+        'total_score',
+        'letter_grade',
+        'grade_points',
         'registered_at',
     ];
 
     protected $casts = [
-        'grade' => 'decimal:2',
-        'registered_at' => 'datetime',
+        'total_score'       => 'decimal:2',
+        'grade_points'      => 'decimal:2',
+        'registered_at'     => 'datetime',
         'teacher_course_id' => 'integer',
     ];
 
@@ -37,5 +40,25 @@ class StudentCourse extends Model
     public function teacherCourse()
     {
         return $this->belongsTo(TeacherCourse::class);
+    }
+
+    /** Individual component scores for this enrollment */
+    public function grades()
+    {
+        return $this->hasMany(Grade::class);
+    }
+
+    // ── Scopes ─────────────────────────────────────────
+
+    /** Enrollments where the student passed */
+    public function scopePassed($query)
+    {
+        return $query->where('status', 'completed');
+    }
+
+    /** Enrollments where the student failed */
+    public function scopeFailed($query)
+    {
+        return $query->where('status', 'failed');
     }
 }

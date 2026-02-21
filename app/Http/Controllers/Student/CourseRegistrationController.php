@@ -10,6 +10,7 @@ use App\Exceptions\Registration\ScheduleConflictException;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Student\RegisterForCourseRequest;
 use App\Models\Semester;
+use App\Models\Student;
 use App\Models\TeacherCourse;
 use App\Services\StudentCourseRegistrationService;
 use Illuminate\Http\JsonResponse;
@@ -177,6 +178,43 @@ class CourseRegistrationController extends Controller
         return response()->json([
             'eligible' => $result['canRegister'],
             'errors' => $result['errors'],
+        ]);
+    }
+
+    /**
+     * List all course sections a specific student is allowed to register for.
+     * Checks prerequisites, schedule conflicts, capacity, and registration period.
+     */
+    public function availableCoursesForStudent(int $studentId): JsonResponse
+    {
+        $student = Student::find($studentId);
+
+        if (!$student) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Student not found.',
+            ], 404);
+        }
+
+        $result = $this->registrationService->getAvailableCoursesForStudent($studentId);
+
+        if (!$result['semester']) {
+            return response()->json([
+                'success' => false,
+                'message' => 'No active semester found.',
+            ], 404);
+        }
+
+        return response()->json([
+            'success' => true,
+            'data' => [
+                'student_id' => $studentId,
+                'semester' => [
+                    'id' => $result['semester']->id,
+                    'name' => $result['semester']->name,
+                ],
+                'sections' => $result['sections'],
+            ],
         ]);
     }
 }
