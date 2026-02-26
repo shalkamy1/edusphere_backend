@@ -14,6 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->api(prepend: [
             \Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful::class,
+            \App\Http\Middleware\ForceJsonResponse::class,
         ]);
 
         $middleware->alias([
@@ -29,6 +30,15 @@ return Application::configure(basePath: dirname(__DIR__))
                 return response()->json([
                     'message' => 'Unauthenticated. Please provide a valid token.'
                 ], 401);
+            }
+        });
+
+        $exceptions->render(function (\Symfony\Component\HttpKernel\Exception\MethodNotAllowedHttpException $e, $request) {
+            if ($request->is('api/login') || $request->is('login')) {
+                return response()->json([
+                    'message' => 'The GET method is not supported for this route. Please use POST with your credentials (email and password) to login.',
+                    'documentation' => 'POST /api/login'
+                ], 405);
             }
         });
 

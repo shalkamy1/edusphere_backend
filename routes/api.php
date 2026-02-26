@@ -21,6 +21,7 @@ use App\Http\Controllers\Admin\UserRoleController;
 use App\Http\Controllers\Student\CourseRegistrationController;
 use App\Http\Controllers\GradeComponentController;
 use App\Http\Controllers\GradeController;
+use App\Http\Controllers\AcademicAdvisorController;
 
 /*
 |--------------------------------------------------------------------------
@@ -107,6 +108,9 @@ Route::prefix('v1')->group(function () {
         Route::get('students/{student}/transcript', [GradeController::class, 'transcript']);
         Route::get('students/{student}/graduation-percentage', [GradeController::class, 'graduationPercentage']);
         Route::get('students/{student}/honor-status', [GradeController::class, 'honorStatus']);
+
+        // Academic Advisor AI
+        Route::post('advisor/recommend', [AcademicAdvisorController::class, 'advise']);
     });
 
     /*

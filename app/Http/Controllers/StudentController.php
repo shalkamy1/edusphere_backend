@@ -68,7 +68,7 @@ class StudentController extends Controller
      */
     public function show(Student $student): JsonResponse
     {
-        $student->load(['user', 'phones', 'requests', 'courses']);
+        $student->load(['user', 'phones', 'requests', 'studentCourses.teacherCourse.course']);
 
         return response()->json([
             'success' => true,

@@ -31,7 +31,7 @@ endpoints:
         name: name
         description: 'Must not be greater than 255 characters.'
         required: true
-        example: vmqeopfuudtdsufvyvddq
+        example: b
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -42,7 +42,7 @@ endpoints:
         name: email
         description: 'Must be a valid email address. Must not be greater than 255 characters.'
         required: true
-        example: kunde.eloisa@example.com
+        example: zbailey@example.net
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -53,16 +53,16 @@ endpoints:
         name: password
         description: ''
         required: true
-        example: consequatur
+        example: architecto
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      name: vmqeopfuudtdsufvyvddq
-      email: kunde.eloisa@example.com
-      password: consequatur
+      name: b
+      email: zbailey@example.net
+      password: architecto
     fileParameters: []
     responses: []
     responseFields: []
@@ -98,7 +98,7 @@ endpoints:
         name: email
         description: 'Must be a valid email address.'
         required: true
-        example: qkunze@example.com
+        example: gbailey@example.net
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -109,15 +109,15 @@ endpoints:
         name: password
         description: ''
         required: true
-        example: 'O[2UZ5ij-e/dl4m{o,'
+        example: '|]|{+-'
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      email: qkunze@example.com
-      password: 'O[2UZ5ij-e/dl4m{o,'
+      email: gbailey@example.net
+      password: '|]|{+-'
     fileParameters: []
     responses: []
     responseFields: []
@@ -266,7 +266,7 @@ endpoints:
         name: name
         description: 'Must not be greater than 255 characters.'
         required: true
-        example: vmqeopfuudtdsufvyvddq
+        example: b
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -277,7 +277,7 @@ endpoints:
         name: email
         description: 'Must be a valid email address.'
         required: true
-        example: kunde.eloisa@example.com
+        example: zbailey@example.net
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -288,7 +288,7 @@ endpoints:
         name: password
         description: 'Must be at least 8 characters.'
         required: true
-        example: '4[*UyPJ"}6'
+        example: '-0pBNvYgxw'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -299,7 +299,7 @@ endpoints:
         name: role
         description: ''
         required: true
-        example: student
+        example: faculty
         type: string
         enumValues:
           - student
@@ -310,10 +310,10 @@ endpoints:
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      name: vmqeopfuudtdsufvyvddq
-      email: kunde.eloisa@example.com
-      password: '4[*UyPJ"}6'
-      role: student
+      name: b
+      email: zbailey@example.net
+      password: '-0pBNvYgxw'
+      role: faculty
     fileParameters: []
     responses: []
     responseFields: []
@@ -415,7 +415,7 @@ endpoints:
         name: name
         description: 'Must not be greater than 255 characters.'
         required: false
-        example: vmqeopfuudtdsufvyvddq
+        example: b
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -426,7 +426,7 @@ endpoints:
         name: email
         description: 'Must be a valid email address.'
         required: false
-        example: kunde.eloisa@example.com
+        example: zbailey@example.net
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -437,7 +437,7 @@ endpoints:
         name: password
         description: 'Must be at least 8 characters.'
         required: false
-        example: '4[*UyPJ"}6'
+        example: '-0pBNvYgxw'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -459,9 +459,9 @@ endpoints:
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      name: vmqeopfuudtdsufvyvddq
-      email: kunde.eloisa@example.com
-      password: '4[*UyPJ"}6'
+      name: b
+      email: zbailey@example.net
+      password: '-0pBNvYgxw'
       role: admin
     fileParameters: []
     responses: []
@@ -582,7 +582,7 @@ endpoints:
         name: user_id
         description: 'The <code>id</code> of an existing record in the users table.'
         required: true
-        example: consequatur
+        example: architecto
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -593,7 +593,7 @@ endpoints:
         name: credit_hours
         description: 'Must be at least 0.'
         required: true
-        example: 45
+        example: 39
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -604,7 +604,7 @@ endpoints:
         name: program
         description: 'Must not be greater than 255 characters.'
         required: true
-        example: qeopfuudtdsufvyvddqam
+        example: g
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -615,17 +615,17 @@ endpoints:
         name: level
         description: 'Must be at least 1. Must not be greater than 6.'
         required: true
-        example: 4
+        example: 6
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      user_id: consequatur
-      credit_hours: 45
-      program: qeopfuudtdsufvyvddqam
-      level: 4
+      user_id: architecto
+      credit_hours: 39
+      program: g
+      level: 6
     fileParameters: []
     responses: []
     responseFields: []
@@ -727,7 +727,7 @@ endpoints:
         name: credit_hours
         description: 'Must be at least 0.'
         required: false
-        example: 73
+        example: 27
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -738,7 +738,7 @@ endpoints:
         name: program
         description: 'Must not be greater than 255 characters.'
         required: false
-        example: mqeopfuudtdsufvyvddqa
+        example: 'n'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -749,16 +749,16 @@ endpoints:
         name: level
         description: 'Must be at least 1. Must not be greater than 6.'
         required: false
-        example: 3
+        example: 1
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      credit_hours: 73
-      program: mqeopfuudtdsufvyvddqa
-      level: 3
+      credit_hours: 27
+      program: 'n'
+      level: 1
     fileParameters: []
     responses: []
     responseFields: []
@@ -878,7 +878,7 @@ endpoints:
         name: user_id
         description: 'The <code>id</code> of an existing record in the users table.'
         required: true
-        example: consequatur
+        example: architecto
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -889,7 +889,7 @@ endpoints:
         name: department
         description: 'Must not be greater than 255 characters.'
         required: true
-        example: mqeopfuudtdsufvyvddqa
+        example: 'n'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -900,7 +900,7 @@ endpoints:
         name: employment_type
         description: ''
         required: true
-        example: part_time
+        example: full_time
         type: string
         enumValues:
           - full_time
@@ -910,9 +910,9 @@ endpoints:
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      user_id: consequatur
-      department: mqeopfuudtdsufvyvddqa
-      employment_type: part_time
+      user_id: architecto
+      department: 'n'
+      employment_type: full_time
     fileParameters: []
     responses: []
     responseFields: []
@@ -1014,7 +1014,7 @@ endpoints:
         name: department
         description: 'Must not be greater than 255 characters.'
         required: false
-        example: vmqeopfuudtdsufvyvddq
+        example: b
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1035,7 +1035,7 @@ endpoints:
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      department: vmqeopfuudtdsufvyvddq
+      department: b
       employment_type: part_time
     fileParameters: []
     responses: []
@@ -1156,7 +1156,7 @@ endpoints:
         name: user_id
         description: 'The <code>id</code> of an existing record in the users table.'
         required: true
-        example: consequatur
+        example: architecto
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1167,15 +1167,15 @@ endpoints:
         name: department
         description: 'Must not be greater than 255 characters.'
         required: true
-        example: mqeopfuudtdsufvyvddqa
+        example: 'n'
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      user_id: consequatur
-      department: mqeopfuudtdsufvyvddqa
+      user_id: architecto
+      department: 'n'
     fileParameters: []
     responses: []
     responseFields: []
@@ -1277,14 +1277,14 @@ endpoints:
         name: department
         description: 'Must not be greater than 255 characters.'
         required: false
-        example: vmqeopfuudtdsufvyvddq
+        example: b
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      department: vmqeopfuudtdsufvyvddq
+      department: b
     fileParameters: []
     responses: []
     responseFields: []
@@ -1404,7 +1404,7 @@ endpoints:
         name: code
         description: 'Must not be greater than 20 characters.'
         required: true
-        example: vmqeopfuudtdsufvy
+        example: bngzmiyvdljnikhw
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1415,7 +1415,7 @@ endpoints:
         name: title
         description: 'Must not be greater than 255 characters.'
         required: true
-        example: vddqamniihfqcoynlazgh
+        example: a
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1426,7 +1426,7 @@ endpoints:
         name: description
         description: ''
         required: false
-        example: 'Dolores dolorum amet iste laborum eius est dolor.'
+        example: 'Eius et animi quos velit et.'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1437,7 +1437,7 @@ endpoints:
         name: credit_hours
         description: 'Must be at least 1. Must not be greater than 6.'
         required: true
-        example: 1
+        example: 4
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -1455,10 +1455,10 @@ endpoints:
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      code: vmqeopfuudtdsufvy
-      title: vddqamniihfqcoynlazgh
-      description: 'Dolores dolorum amet iste laborum eius est dolor.'
-      credit_hours: 1
+      code: bngzmiyvdljnikhw
+      title: a
+      description: 'Eius et animi quos velit et.'
+      credit_hours: 4
     fileParameters: []
     responses: []
     responseFields: []
@@ -1560,7 +1560,7 @@ endpoints:
         name: code
         description: 'Must not be greater than 20 characters.'
         required: false
-        example: vmqeopfuudtdsufvy
+        example: bngzmiyvdljnikhw
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1571,7 +1571,7 @@ endpoints:
         name: title
         description: 'Must not be greater than 255 characters.'
         required: false
-        example: vddqamniihfqcoynlazgh
+        example: a
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1582,7 +1582,7 @@ endpoints:
         name: description
         description: ''
         required: false
-        example: 'Dolores dolorum amet iste laborum eius est dolor.'
+        example: 'Eius et animi quos velit et.'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1593,7 +1593,7 @@ endpoints:
         name: credit_hours
         description: 'Must be at least 1. Must not be greater than 6.'
         required: false
-        example: 1
+        example: 4
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -1611,10 +1611,10 @@ endpoints:
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      code: vmqeopfuudtdsufvy
-      title: vddqamniihfqcoynlazgh
-      description: 'Dolores dolorum amet iste laborum eius est dolor.'
-      credit_hours: 1
+      code: bngzmiyvdljnikhw
+      title: a
+      description: 'Eius et animi quos velit et.'
+      credit_hours: 4
     fileParameters: []
     responses: []
     responseFields: []
@@ -1734,7 +1734,7 @@ endpoints:
         name: course_id
         description: 'The <code>id</code> of an existing record in the courses table.'
         required: true
-        example: consequatur
+        example: architecto
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -1745,15 +1745,15 @@ endpoints:
         name: material_name
         description: 'Must not be greater than 255 characters.'
         required: true
-        example: mqeopfuudtdsufvyvddqa
+        example: 'n'
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      course_id: consequatur
-      material_name: mqeopfuudtdsufvyvddqa
+      course_id: architecto
+      material_name: 'n'
     fileParameters: []
     responses: []
     responseFields: []
@@ -1866,14 +1866,14 @@ endpoints:
         name: material_name
         description: 'Must not be greater than 255 characters.'
         required: false
-        example: vmqeopfuudtdsufvyvddq
+        example: b
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      material_name: vmqeopfuudtdsufvyvddq
+      material_name: b
     fileParameters: []
     responses: []
     responseFields: []
@@ -1993,7 +1993,7 @@ endpoints:
         name: student_id
         description: 'The <code>id</code> of an existing record in the students table.'
         required: true
-        example: consequatur
+        example: architecto
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -2004,7 +2004,7 @@ endpoints:
         name: teacher_course_id
         description: 'The <code>id</code> of an existing record in the teacher_courses table.'
         required: true
-        example: consequatur
+        example: architecto
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -2015,7 +2015,7 @@ endpoints:
         name: status
         description: ''
         required: true
-        example: enrolled
+        example: failed
         type: string
         enumValues:
           - enrolled
@@ -2030,7 +2030,7 @@ endpoints:
         name: total_score
         description: 'Must be at least 0. Must not be greater than 100.'
         required: false
-        example: 13
+        example: 22
         type: number
         enumValues: []
         exampleWasSpecified: false
@@ -2041,7 +2041,7 @@ endpoints:
         name: letter_grade
         description: 'Must not be greater than 3 characters.'
         required: false
-        example: qeo
+        example: g
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -2052,7 +2052,7 @@ endpoints:
         name: grade_points
         description: 'Must be at least 0. Must not be greater than 4.'
         required: false
-        example: 3
+        example: 2
         type: number
         enumValues: []
         exampleWasSpecified: false
@@ -2063,20 +2063,20 @@ endpoints:
         name: registered_at
         description: 'Must be a valid date.'
         required: false
-        example: '2026-02-21T01:36:30'
+        example: '2026-02-25T18:51:45'
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: true
         deprecated: false
     cleanBodyParameters:
-      student_id: consequatur
-      teacher_course_id: consequatur
-      status: enrolled
-      total_score: 13
-      letter_grade: qeo
-      grade_points: 3
-      registered_at: '2026-02-21T01:36:30'
+      student_id: architecto
+      teacher_course_id: architecto
+      status: failed
+      total_score: 22
+      letter_grade: g
+      grade_points: 2
+      registered_at: '2026-02-25T18:51:45'
     fileParameters: []
     responses: []
     responseFields: []
@@ -2178,7 +2178,7 @@ endpoints:
         name: status
         description: ''
         required: false
-        example: completed
+        example: failed
         type: string
         enumValues:
           - enrolled
@@ -2193,7 +2193,7 @@ endpoints:
         name: total_score
         description: 'Must be at least 0. Must not be greater than 100.'
         required: false
-        example: 21
+        example: 1
         type: number
         enumValues: []
         exampleWasSpecified: false
@@ -2204,7 +2204,7 @@ endpoints:
         name: letter_grade
         description: 'Must not be greater than 3 characters.'
         required: false
-        example: mqe
+        example: 'n'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -2222,9 +2222,9 @@ endpoints:
         nullable: true
         deprecated: false
     cleanBodyParameters:
-      status: completed
-      total_score: 21
-      letter_grade: mqe
+      status: failed
+      total_score: 1
+      letter_grade: 'n'
       grade_points: 3
     fileParameters: []
     responses: []
@@ -2345,7 +2345,7 @@ endpoints:
         name: student_id
         description: 'The <code>id</code> of an existing record in the students table.'
         required: true
-        example: consequatur
+        example: architecto
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -2356,15 +2356,15 @@ endpoints:
         name: phone
         description: 'Must not be greater than 20 characters.'
         required: true
-        example: mqeopfuudtdsufvyv
+        example: ngzmiyvdljnikhwa
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      student_id: consequatur
-      phone: mqeopfuudtdsufvyv
+      student_id: architecto
+      phone: ngzmiyvdljnikhwa
     fileParameters: []
     responses: []
     responseFields: []
@@ -2466,14 +2466,14 @@ endpoints:
         name: phone
         description: 'Must not be greater than 20 characters.'
         required: false
-        example: vmqeopfuudtdsufvy
+        example: bngzmiyvdljnikhw
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      phone: vmqeopfuudtdsufvy
+      phone: bngzmiyvdljnikhw
     fileParameters: []
     responses: []
     responseFields: []
@@ -2593,7 +2593,7 @@ endpoints:
         name: student_id
         description: 'The <code>id</code> of an existing record in the students table.'
         required: true
-        example: consequatur
+        example: architecto
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -2615,7 +2615,7 @@ endpoints:
         name: request_type
         description: 'Must not be greater than 255 characters.'
         required: true
-        example: mqeopfuudtdsufvyvddqa
+        example: 'n'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -2626,7 +2626,7 @@ endpoints:
         name: details
         description: ''
         required: true
-        example: consequatur
+        example: architecto
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -2652,18 +2652,18 @@ endpoints:
         name: comment
         description: ''
         required: false
-        example: consequatur
+        example: architecto
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: true
         deprecated: false
     cleanBodyParameters:
-      student_id: consequatur
-      request_type: mqeopfuudtdsufvyvddqa
-      details: consequatur
+      student_id: architecto
+      request_type: 'n'
+      details: architecto
       status: in_progress
-      comment: consequatur
+      comment: architecto
     fileParameters: []
     responses: []
     responseFields: []
@@ -2776,7 +2776,7 @@ endpoints:
         name: request_type
         description: 'Must not be greater than 255 characters.'
         required: false
-        example: vmqeopfuudtdsufvyvddq
+        example: b
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -2787,7 +2787,7 @@ endpoints:
         name: details
         description: ''
         required: false
-        example: consequatur
+        example: architecto
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -2798,7 +2798,7 @@ endpoints:
         name: status
         description: ''
         required: false
-        example: in_progress
+        example: pending
         type: string
         enumValues:
           - pending
@@ -2813,17 +2813,17 @@ endpoints:
         name: comment
         description: ''
         required: false
-        example: consequatur
+        example: architecto
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: true
         deprecated: false
     cleanBodyParameters:
-      request_type: vmqeopfuudtdsufvyvddq
-      details: consequatur
-      status: in_progress
-      comment: consequatur
+      request_type: b
+      details: architecto
+      status: pending
+      comment: architecto
     fileParameters: []
     responses: []
     responseFields: []
@@ -2943,7 +2943,7 @@ endpoints:
         name: semester_id
         description: 'The <code>id</code> of an existing record in the semesters table.'
         required: true
-        example: consequatur
+        example: architecto
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -2954,7 +2954,7 @@ endpoints:
         name: teacher_id
         description: 'The <code>id</code> of an existing record in the faculty_members table.'
         required: true
-        example: consequatur
+        example: architecto
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -2965,7 +2965,7 @@ endpoints:
         name: course_id
         description: 'The <code>id</code> of an existing record in the courses table.'
         required: true
-        example: consequatur
+        example: architecto
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -2976,7 +2976,7 @@ endpoints:
         name: schedule
         description: 'Must be a valid date in the format <code>H:i</code>.'
         required: false
-        example: '01:36'
+        example: '18:51'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -2987,7 +2987,7 @@ endpoints:
         name: capacity
         description: 'Must be at least 1.'
         required: true
-        example: 45
+        example: 22
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -2998,7 +2998,7 @@ endpoints:
         name: session_type
         description: ''
         required: true
-        example: seminar
+        example: lab
         type: string
         enumValues:
           - lecture
@@ -3013,20 +3013,20 @@ endpoints:
         name: section
         description: 'Must not be greater than 10 characters.'
         required: false
-        example: qeopfuudt
+        example: gzmiyv
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: true
         deprecated: false
     cleanBodyParameters:
-      semester_id: consequatur
-      teacher_id: consequatur
-      course_id: consequatur
-      schedule: '01:36'
-      capacity: 45
-      session_type: seminar
-      section: qeopfuudt
+      semester_id: architecto
+      teacher_id: architecto
+      course_id: architecto
+      schedule: '18:51'
+      capacity: 22
+      session_type: lab
+      section: gzmiyv
     fileParameters: []
     responses: []
     responseFields: []
@@ -3128,7 +3128,7 @@ endpoints:
         name: schedule
         description: 'Must be a valid date in the format <code>H:i</code>.'
         required: false
-        example: '01:36'
+        example: '18:51'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -3139,7 +3139,7 @@ endpoints:
         name: capacity
         description: 'Must be at least 1.'
         required: false
-        example: 73
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
@@ -3150,7 +3150,7 @@ endpoints:
         name: session_type
         description: ''
         required: false
-        example: lab
+        example: tutorial
         type: string
         enumValues:
           - lecture
@@ -3165,17 +3165,17 @@ endpoints:
         name: section
         description: 'Must not be greater than 10 characters.'
         required: false
-        example: mqeopfuud
+        example: ngzmiy
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: true
         deprecated: false
     cleanBodyParameters:
-      schedule: '01:36'
-      capacity: 73
-      session_type: lab
-      section: mqeopfuud
+      schedule: '18:51'
+      capacity: 16
+      session_type: tutorial
+      section: ngzmiy
     fileParameters: []
     responses: []
     responseFields: []
@@ -3372,7 +3372,7 @@ endpoints:
         name: name
         description: 'Must not be greater than 100 characters.'
         required: true
-        example: vmqeopfuudtdsufvyvddq
+        example: b
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -3383,7 +3383,7 @@ endpoints:
         name: type
         description: ''
         required: true
-        example: midterm
+        example: quiz
         type: string
         enumValues:
           - final_exam
@@ -3401,7 +3401,7 @@ endpoints:
         name: max_score
         description: 'Must be at least 0.01.'
         required: true
-        example: 1
+        example: 39
         type: number
         enumValues: []
         exampleWasSpecified: false
@@ -3412,7 +3412,7 @@ endpoints:
         name: weight_percentage
         description: 'Must be at least 0.01. Must not be greater than 100.'
         required: true
-        example: 13
+        example: 7
         type: number
         enumValues: []
         exampleWasSpecified: false
@@ -3423,18 +3423,18 @@ endpoints:
         name: is_active
         description: ''
         required: false
-        example: true
+        example: false
         type: boolean
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      name: vmqeopfuudtdsufvyvddq
-      type: midterm
-      max_score: 1
-      weight_percentage: 13
-      is_active: true
+      name: b
+      type: quiz
+      max_score: 39
+      weight_percentage: 7
+      is_active: false
     fileParameters: []
     responses: []
     responseFields: []
@@ -3519,14 +3519,14 @@ endpoints:
         name: grade_component_id
         description: 'The ID of the grade component.'
         required: true
-        example: 17
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      grade_component_id: 17
+      grade_component_id: 16
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
@@ -3535,7 +3535,7 @@ endpoints:
         name: name
         description: 'Must not be greater than 100 characters.'
         required: false
-        example: vmqeopfuudtdsufvyvddq
+        example: b
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -3546,7 +3546,7 @@ endpoints:
         name: type
         description: ''
         required: false
-        example: other
+        example: midterm
         type: string
         enumValues:
           - final_exam
@@ -3564,7 +3564,7 @@ endpoints:
         name: max_score
         description: 'Must be at least 0.01.'
         required: false
-        example: 1
+        example: 39
         type: number
         enumValues: []
         exampleWasSpecified: false
@@ -3575,7 +3575,7 @@ endpoints:
         name: weight_percentage
         description: 'Must be at least 0.01. Must not be greater than 100.'
         required: false
-        example: 13
+        example: 7
         type: number
         enumValues: []
         exampleWasSpecified: false
@@ -3586,18 +3586,18 @@ endpoints:
         name: is_active
         description: ''
         required: false
-        example: true
+        example: false
         type: boolean
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      name: vmqeopfuudtdsufvyvddq
-      type: other
-      max_score: 1
-      weight_percentage: 13
-      is_active: true
+      name: b
+      type: midterm
+      max_score: 39
+      weight_percentage: 7
+      is_active: false
     fileParameters: []
     responses: []
     responseFields: []
@@ -3629,14 +3629,14 @@ endpoints:
         name: grade_component_id
         description: 'The ID of the grade component.'
         required: true
-        example: 17
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      grade_component_id: 17
+      grade_component_id: 16
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -3676,7 +3676,7 @@ endpoints:
         name: student_course_id
         description: 'The <code>id</code> of an existing record in the student_courses table.'
         required: true
-        example: consequatur
+        example: architecto
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -3687,7 +3687,7 @@ endpoints:
         name: grade_component_id
         description: 'The <code>id</code> of an existing record in the grade_components table.'
         required: true
-        example: consequatur
+        example: architecto
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -3698,7 +3698,7 @@ endpoints:
         name: score
         description: 'Must be at least 0.'
         required: true
-        example: 45
+        example: 39
         type: number
         enumValues: []
         exampleWasSpecified: false
@@ -3709,17 +3709,17 @@ endpoints:
         name: remarks
         description: 'Must not be greater than 1000 characters.'
         required: false
-        example: qeopfuudtdsufvyvddqam
+        example: g
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: true
         deprecated: false
     cleanBodyParameters:
-      student_course_id: consequatur
-      grade_component_id: consequatur
-      score: 45
-      remarks: qeopfuudtdsufvyvddqam
+      student_course_id: architecto
+      grade_component_id: architecto
+      score: 39
+      remarks: g
     fileParameters: []
     responses: []
     responseFields: []
@@ -3755,7 +3755,7 @@ endpoints:
         name: grade_component_id
         description: 'The <code>id</code> of an existing record in the grade_components table.'
         required: true
-        example: consequatur
+        example: architecto
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -3778,7 +3778,7 @@ endpoints:
         name: 'scores[].student_course_id'
         description: 'The <code>id</code> of an existing record in the student_courses table.'
         required: true
-        example: consequatur
+        example: architecto
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -3789,7 +3789,7 @@ endpoints:
         name: 'scores[].score'
         description: 'Must be at least 0.'
         required: true
-        example: 45
+        example: 39
         type: number
         enumValues: []
         exampleWasSpecified: false
@@ -3800,19 +3800,19 @@ endpoints:
         name: 'scores[].remarks'
         description: 'Must not be greater than 1000 characters.'
         required: false
-        example: qeopfuudtdsufvyvddqam
+        example: g
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: true
         deprecated: false
     cleanBodyParameters:
-      grade_component_id: consequatur
+      grade_component_id: architecto
       scores:
         -
-          student_course_id: consequatur
-          score: 45
-          remarks: qeopfuudtdsufvyvddqam
+          student_course_id: architecto
+          score: 39
+          remarks: g
     fileParameters: []
     responses: []
     responseFields: []
@@ -4196,6 +4196,61 @@ endpoints:
   -
     custom: []
     httpMethods:
+      - POST
+    uri: api/v1/advisor/recommend
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Get AI-powered academic advising recommendations for a student.'
+      description: ''
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      student_id:
+        custom: []
+        name: student_id
+        description: 'The <code>id</code> of an existing record in the students table.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      message:
+        custom: []
+        name: message
+        description: 'Must not be greater than 1000 characters.'
+        required: false
+        example: 'n'
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+    cleanBodyParameters:
+      student_id: 16
+      message: 'n'
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
       - GET
     uri: api/v1/student/registration/courses
     metadata:
@@ -4262,14 +4317,14 @@ endpoints:
         name: teacher_course_id
         description: 'The <code>id</code> of an existing record in the teacher_courses table.'
         required: true
-        example: 17
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      teacher_course_id: 17
+      teacher_course_id: 16
     fileParameters: []
     responses: []
     responseFields: []
@@ -4346,14 +4401,14 @@ endpoints:
         name: name
         description: 'Must not be one of <code>admin</code>, <code>student</code>, <code>faculty_member</code>, or <code>student_affair</code> Must not be greater than 255 characters.'
         required: true
-        example: vmqeopfuudtdsufvyvddq
+        example: b
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      name: vmqeopfuudtdsufvyvddq
+      name: b
     fileParameters: []
     responses: []
     responseFields: []
@@ -4455,14 +4510,14 @@ endpoints:
         name: name
         description: 'Must not be one of <code>admin</code>, <code>student</code>, <code>faculty_member</code>, or <code>student_affair</code> Must not be greater than 255 characters.'
         required: true
-        example: vmqeopfuudtdsufvyvddq
+        example: b
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      name: vmqeopfuudtdsufvyvddq
+      name: b
     fileParameters: []
     responses: []
     responseFields: []
@@ -4582,14 +4637,14 @@ endpoints:
         name: name
         description: 'Must not be one of <code>register_courses</code>, <code>view_grades</code>, <code>upload_material</code>, <code>record_grades</code>, <code>view_students</code>, or <code>approve_registration</code> Must not be greater than 255 characters.'
         required: true
-        example: vmqeopfuudtdsufvyvddq
+        example: b
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      name: vmqeopfuudtdsufvyvddq
+      name: b
     fileParameters: []
     responses: []
     responseFields: []
@@ -4691,14 +4746,14 @@ endpoints:
         name: name
         description: 'Must not be greater than 255 characters.'
         required: true
-        example: vmqeopfuudtdsufvyvddq
+        example: b
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      name: vmqeopfuudtdsufvyvddq
+      name: b
     fileParameters: []
     responses: []
     responseFields: []
@@ -4843,7 +4898,7 @@ endpoints:
         description: 'The <code>name</code> of an existing record in the permissions table.'
         required: true
         example:
-          - consequatur
+          - architecto
         type: 'string[]'
         enumValues: []
         exampleWasSpecified: false
@@ -4851,7 +4906,7 @@ endpoints:
         deprecated: false
     cleanBodyParameters:
       permissions:
-        - consequatur
+        - architecto
     fileParameters: []
     responses: []
     responseFields: []
@@ -4952,14 +5007,14 @@ endpoints:
         name: role
         description: 'The <code>name</code> of an existing record in the roles table.'
         required: true
-        example: consequatur
+        example: architecto
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanBodyParameters:
-      role: consequatur
+      role: architecto
     fileParameters: []
     responses: []
     responseFields: []
