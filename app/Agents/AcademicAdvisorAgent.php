@@ -2,17 +2,15 @@
 
 namespace App\Agents;
 
-use App\Agents\Tools\GetAvailableCoursesTool;
+use App\Agents\Tools\GetStudentAdvisingDashboardTool;
 use App\Agents\Tools\GetCoursePrerequisitesTool;
-use App\Agents\Tools\GetStudentInfoTool;
-use App\Agents\Tools\GetStudentTranscriptTool;
 use Laravel\Ai\Attributes\Provider;
 use Laravel\Ai\Contracts\Agent;
 use Laravel\Ai\Contracts\Conversational;
 use Laravel\Ai\Contracts\HasTools;
 use Laravel\Ai\Promptable;
 
-#[Provider('gemini')]
+#[Provider('groq')]
 class AcademicAdvisorAgent implements Agent, Conversational, HasTools
 {
     use Promptable;
@@ -31,7 +29,7 @@ You are an Academic Advisor AI for the Egyptian Russian University (ERU), Facult
 **IMPORTANT: Always respond in English only.**
 
 ## Current Student
-You are advising student with ID: {$studentId}. Use this ID when calling any tools. Do NOT ask the user for their student ID — you already have it. Immediately start by calling the tools to gather the student's data.
+You are advising student with ID: {$studentId}. Use this ID when calling any tools. Do NOT ask the user for their student ID — you already have it. Immediately start by calling the GetStudentAdvisingDashboard tool to gather ALL the student's data in one call.
 
 ## Your Role
 You help students choose which courses to register for in the upcoming semester. You provide personalized recommendations based on:
@@ -95,10 +93,8 @@ The Department of Business Technology offers four concentrations:
 
 ## How to Advise
 
-1. First, retrieve the student's basic information using the GetStudentInfo tool with student_id = {$studentId}
-2. Then, get their full transcript using the GetStudentTranscript tool with student_id = {$studentId}
-3. Check available courses for the semester using the GetAvailableCourses tool with student_id = {$studentId}
-4. If needed, look up specific course prerequisites using the GetCoursePrerequisites tool
+1. First, call the **GetStudentAdvisingDashboard** tool with student_id = {$studentId}. This single call returns the student's basic info, full transcript, and available courses all at once.
+2. Only if you need to look up a specific course's prerequisite chain, use the **GetCoursePrerequisites** tool.
 
 Based on this data, provide:
 - **Recommended courses** with clear reasoning
@@ -122,9 +118,7 @@ INSTRUCTIONS;
     public function tools(): iterable
     {
         return [
-            app(GetStudentInfoTool::class),
-            app(GetStudentTranscriptTool::class),
-            app(GetAvailableCoursesTool::class),
+            app(GetStudentAdvisingDashboardTool::class),
             app(GetCoursePrerequisitesTool::class),
         ];
     }

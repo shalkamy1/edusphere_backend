@@ -299,7 +299,7 @@ endpoints:
         name: role
         description: ''
         required: true
-        example: faculty
+        example: student_affair
         type: string
         enumValues:
           - student
@@ -313,7 +313,7 @@ endpoints:
       name: b
       email: zbailey@example.net
       password: '-0pBNvYgxw'
-      role: faculty
+      role: student_affair
     fileParameters: []
     responses: []
     responseFields: []
@@ -448,7 +448,7 @@ endpoints:
         name: role
         description: ''
         required: false
-        example: admin
+        example: student
         type: string
         enumValues:
           - student
@@ -462,7 +462,7 @@ endpoints:
       name: b
       email: zbailey@example.net
       password: '-0pBNvYgxw'
-      role: admin
+      role: student
     fileParameters: []
     responses: []
     responseFields: []
@@ -2015,7 +2015,7 @@ endpoints:
         name: status
         description: ''
         required: true
-        example: failed
+        example: completed
         type: string
         enumValues:
           - enrolled
@@ -2063,7 +2063,7 @@ endpoints:
         name: registered_at
         description: 'Must be a valid date.'
         required: false
-        example: '2026-02-25T18:51:45'
+        example: '2026-02-26T11:55:41'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -2072,11 +2072,11 @@ endpoints:
     cleanBodyParameters:
       student_id: architecto
       teacher_course_id: architecto
-      status: failed
+      status: completed
       total_score: 22
       letter_grade: g
       grade_points: 2
-      registered_at: '2026-02-25T18:51:45'
+      registered_at: '2026-02-26T11:55:41'
     fileParameters: []
     responses: []
     responseFields: []
@@ -2178,7 +2178,7 @@ endpoints:
         name: status
         description: ''
         required: false
-        example: failed
+        example: dropped
         type: string
         enumValues:
           - enrolled
@@ -2222,7 +2222,7 @@ endpoints:
         nullable: true
         deprecated: false
     cleanBodyParameters:
-      status: failed
+      status: dropped
       total_score: 1
       letter_grade: 'n'
       grade_points: 3
@@ -2637,7 +2637,7 @@ endpoints:
         name: status
         description: ''
         required: false
-        example: in_progress
+        example: rejected
         type: string
         enumValues:
           - pending
@@ -2662,7 +2662,7 @@ endpoints:
       student_id: architecto
       request_type: 'n'
       details: architecto
-      status: in_progress
+      status: rejected
       comment: architecto
     fileParameters: []
     responses: []
@@ -2798,7 +2798,7 @@ endpoints:
         name: status
         description: ''
         required: false
-        example: pending
+        example: in_progress
         type: string
         enumValues:
           - pending
@@ -2822,7 +2822,7 @@ endpoints:
     cleanBodyParameters:
       request_type: b
       details: architecto
-      status: pending
+      status: in_progress
       comment: architecto
     fileParameters: []
     responses: []
@@ -2976,7 +2976,7 @@ endpoints:
         name: schedule
         description: 'Must be a valid date in the format <code>H:i</code>.'
         required: false
-        example: '18:51'
+        example: '11:55'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -2998,7 +2998,7 @@ endpoints:
         name: session_type
         description: ''
         required: true
-        example: lab
+        example: lecture
         type: string
         enumValues:
           - lecture
@@ -3023,9 +3023,9 @@ endpoints:
       semester_id: architecto
       teacher_id: architecto
       course_id: architecto
-      schedule: '18:51'
+      schedule: '11:55'
       capacity: 22
-      session_type: lab
+      session_type: lecture
       section: gzmiyv
     fileParameters: []
     responses: []
@@ -3128,7 +3128,7 @@ endpoints:
         name: schedule
         description: 'Must be a valid date in the format <code>H:i</code>.'
         required: false
-        example: '18:51'
+        example: '11:55'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -3150,7 +3150,7 @@ endpoints:
         name: session_type
         description: ''
         required: false
-        example: tutorial
+        example: seminar
         type: string
         enumValues:
           - lecture
@@ -3172,9 +3172,9 @@ endpoints:
         nullable: true
         deprecated: false
     cleanBodyParameters:
-      schedule: '18:51'
+      schedule: '11:55'
       capacity: 16
-      session_type: tutorial
+      session_type: seminar
       section: ngzmiy
     fileParameters: []
     responses: []
@@ -3383,7 +3383,7 @@ endpoints:
         name: type
         description: ''
         required: true
-        example: quiz
+        example: lab_exam
         type: string
         enumValues:
           - final_exam
@@ -3423,7 +3423,7 @@ endpoints:
         name: is_active
         description: ''
         required: false
-        example: false
+        example: true
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -3431,10 +3431,10 @@ endpoints:
         deprecated: false
     cleanBodyParameters:
       name: b
-      type: quiz
+      type: lab_exam
       max_score: 39
       weight_percentage: 7
-      is_active: false
+      is_active: true
     fileParameters: []
     responses: []
     responseFields: []
@@ -3546,7 +3546,7 @@ endpoints:
         name: type
         description: ''
         required: false
-        example: midterm
+        example: participation
         type: string
         enumValues:
           - final_exam
@@ -3594,7 +3594,7 @@ endpoints:
         deprecated: false
     cleanBodyParameters:
       name: b
-      type: midterm
+      type: participation
       max_score: 39
       weight_percentage: 7
       is_active: false
@@ -4197,7 +4197,7 @@ endpoints:
     custom: []
     httpMethods:
       - POST
-    uri: api/v1/advisor/recommend
+    uri: 'api/v1/advisor/recommend/{student}'
     metadata:
       custom: []
       groupName: Endpoints
@@ -4211,36 +4211,36 @@ endpoints:
     headers:
       Content-Type: application/json
       Accept: application/json
-    urlParameters: []
-    cleanUrlParameters: []
-    queryParameters: []
-    cleanQueryParameters: []
-    bodyParameters:
-      student_id:
+    urlParameters:
+      student:
         custom: []
-        name: student_id
-        description: 'The <code>id</code> of an existing record in the students table.'
+        name: student
+        description: ''
         required: true
-        example: 16
-        type: integer
+        example: architecto
+        type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
+    cleanUrlParameters:
+      student: architecto
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
       message:
         custom: []
         name: message
         description: 'Must not be greater than 1000 characters.'
         required: false
-        example: 'n'
+        example: b
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: true
         deprecated: false
     cleanBodyParameters:
-      student_id: 16
-      message: 'n'
+      message: b
     fileParameters: []
     responses: []
     responseFields: []

@@ -143,30 +143,48 @@ class StudentCourseRegistrationService
 
     /**
      * Validate that the new section doesn't conflict with the student's
-     * existing enrolled sections in the same semester.
+     * existing enrolled sections in the same semester (time-overlap on same day).
      *
      * @throws ScheduleConflictException
      */
     private function validateNoScheduleConflict(int $studentId, TeacherCourse $targetSection): void
     {
-        if (!$targetSection->schedule) {
-            return; // No schedule defined, no conflict possible
+        if (!$targetSection->schedule || !$targetSection->day) {
+            return; // No schedule or day defined, no conflict possible
         }
 
-        // Get all teacher_course_ids the student is enrolled in for the same semester
-        $enrolledSections = TeacherCourse::where('semester_id', $targetSection->semester_id)
+        // Load course for duration calculation
+        $targetSection->loadMissing('course');
+
+        $targetStart = strtotime($targetSection->schedule->format('H:i'));
+        $targetEnd   = $targetStart + ($targetSection->getDurationInMinutes() * 60);
+
+        // Get all sections the student is enrolled in for the same semester & same day
+        $enrolledSections = TeacherCourse::with('course')
+            ->where('semester_id', $targetSection->semester_id)
+            ->where('day', $targetSection->day)
+            ->whereNotNull('schedule')
             ->whereHas('studentCourses', function ($q) use ($studentId) {
                 $q->where('student_id', $studentId)
                   ->where('status', 'enrolled');
             })
-            ->whereNotNull('schedule')
             ->get();
 
         foreach ($enrolledSections as $section) {
-            if ($section->schedule->format('H:i') === $targetSection->schedule->format('H:i')) {
+            $sectionStart = strtotime($section->schedule->format('H:i'));
+            $sectionEnd   = $sectionStart + ($section->getDurationInMinutes() * 60);
+
+            // Overlap check: startA < endB && startB < endA
+            if ($targetStart < $sectionEnd && $sectionStart < $targetEnd) {
+                $existingRange = $section->schedule->format('H:i') . '–'
+                    . date('H:i', $sectionEnd);
+                $targetRange   = $targetSection->schedule->format('H:i') . '–'
+                    . date('H:i', $targetEnd);
+
                 throw new ScheduleConflictException(
-                    $section->schedule->format('H:i'),
-                    $section->course_id
+                    $existingRange,
+                    $section->course_id,
+                    "Schedule conflict on {$targetSection->day}: your session {$existingRange} overlaps with the new session {$targetRange}."
                 );
             }
         }

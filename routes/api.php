@@ -110,7 +110,7 @@ Route::prefix('v1')->group(function () {
         Route::get('students/{student}/honor-status', [GradeController::class, 'honorStatus']);
 
         // Academic Advisor AI
-        Route::post('advisor/recommend', [AcademicAdvisorController::class, 'advise']);
+        Route::post('advisor/recommend/{student}', [AcademicAdvisorController::class, 'advise']);
     });
 
     /*

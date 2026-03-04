@@ -53,7 +53,9 @@ class TeacherCourseController extends Controller
             'teacher_id' => 'required|exists:faculty_members,id',
             'course_id' => 'required|exists:courses,id',
             'schedule' => 'nullable|date_format:H:i',
+            'day' => 'nullable|string|in:Saturday,Sunday,Monday,Tuesday,Wednesday,Thursday',
             'capacity' => 'required|integer|min:1',
+            'duration' => 'required|integer|min:30|max:360',
             'session_type' => 'required|string|in:lecture,lab,tutorial,seminar',
             'section' => 'nullable|string|max:10',
         ]);
@@ -88,7 +90,9 @@ class TeacherCourseController extends Controller
     {
         $validated = $request->validate([
             'schedule' => 'sometimes|nullable|date_format:H:i',
+            'day' => 'sometimes|nullable|string|in:Saturday,Sunday,Monday,Tuesday,Wednesday,Thursday',
             'capacity' => 'sometimes|integer|min:1',
+            'duration' => 'sometimes|integer|min:30|max:360',
             'session_type' => 'sometimes|string|in:lecture,lab,tutorial,seminar',
             'section' => 'sometimes|nullable|string|max:10',
         ]);

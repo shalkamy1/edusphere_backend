@@ -15,6 +15,7 @@ return new class extends Migration
             $table->foreignId('course_id')->constrained('courses')->onDelete('cascade');
             $table->time('schedule')->nullable();
             $table->integer('capacity')->default(30);
+            $table->integer('duration')->default(120); // session duration in minutes, set by admin
             $table->enum('session_type', ['lecture', 'lab', 'tutorial', 'seminar']);
             $table->string('section')->nullable();
             $table->timestamps();

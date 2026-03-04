@@ -16,7 +16,9 @@ class TeacherCourse extends Model
         'teacher_id',
         'course_id',
         'schedule',
+        'day',
         'capacity',
+        'duration',
         'session_type',
         'section',
     ];
@@ -73,5 +75,21 @@ class TeacherCourse extends Model
     public function hasAvailableCapacity(): bool
     {
         return $this->enrolledCount() < $this->capacity;
+    }
+
+    /**
+     * Session duration in minutes (stored in the DB, set by admin).
+     */
+    public function getDurationInMinutes(): int
+    {
+        return $this->duration ?? 120;
+    }
+
+    /**
+     * Session duration in hours (derived from stored minutes).
+     */
+    public function getSessionDurationInHours(): float
+    {
+        return $this->getDurationInMinutes() / 60;
     }
 }

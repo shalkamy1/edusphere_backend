@@ -14,14 +14,13 @@ class AcademicAdvisorController extends Controller
      * @param Request $request
      * @return JsonResponse
      */
-    public function advise(Request $request): JsonResponse
+    public function advise(Request $request, int $student): JsonResponse
     {
         $request->validate([
-            'student_id' => 'required|integer|exists:students,id',
             'message' => 'nullable|string|max:1000',
         ]);
 
-        $studentId = $request->input('student_id');
+        $studentId = $student;
         $message = $request->input(
             'message',
             'Please analyze my academic record and recommend the best courses for me to register for next semester. Consider my GPA, completed courses, prerequisites, and academic standing.'
@@ -32,11 +31,21 @@ class AcademicAdvisorController extends Controller
 
             $response = $agent->prompt($message);
 
+            // Debug: log the full response to see what Groq returns
+            \Illuminate\Support\Facades\Log::info('AI Advisor Response', [
+                'text' => $response->text ?? null,
+                'content' => $response->content ?? null,
+                'class' => get_class($response),
+                'response_dump' => json_encode($response),
+            ]);
+
+            $recommendation = $response->text ?? $response->content ?? '';
+
             return response()->json([
                 'success' => true,
                 'data' => [
                     'student_id' => $studentId,
-                    'recommendation' => $response->text,
+                    'recommendation' => $recommendation,
                 ],
             ]);
         } catch (\Exception $e) {

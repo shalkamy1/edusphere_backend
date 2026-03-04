@@ -1,0 +1,25 @@
+﻿=== Setup ===
+Active Semester: Fall 2025 (ID: 3)
+Student ID: 1
+Courses for test: ECO 101, MTH 103, MGT 101
+
+ظ£¤ Created Section A: ECO 101 ظ¤ Sunday 09:00, duration=180min (09:00ظô12:00)
+ظ£¤ Created Section B: MTH 103 ظ¤ Sunday 11:00, duration=120min (11:00ظô13:00)
+ظ£¤ Created Section C: MGT 101 ظ¤ Sunday 12:00, duration=120min (12:00ظô14:00)
+
+=== Test 1: Register in Section A (09:00ظô12:00 Sunday) ===
+ظ£à PASS ظ¤ Registered successfully (enrollment ID: 179)
+
+=== Test 2: Register in Section B (11:00ظô13:00 Sunday) ظ¤ EXPECT CONFLICT ===
+ظ£à PASS ظ¤ Conflict detected: Schedule conflict on Sunday: your session 09:00ظô12:00 overlaps with the new session 11:00ظô13:00.
+
+=== Test 3: Register in Section C (12:00ظô14:00 Sunday) ظ¤ EXPECT SUCCESS ===
+ظ£à PASS ظ¤ Registered successfully (enrollment ID: 180)
+
+=== Cleanup ===
+ظ£¤ Test data cleaned up.
+
+=== SUMMARY ===
+Test 1 (register first course): Should PASS
+Test 2 (overlapping 11:00 vs 09:00+3h): Should CONFLICT
+Test 3 (adjacent 12:00 vs 09:00+3h end): Should PASS
