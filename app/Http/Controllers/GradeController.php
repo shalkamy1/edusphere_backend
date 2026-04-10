@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Student;
 use App\Models\StudentCourse;
+use App\Models\TeacherCourse;
 use App\Models\Semester;
 use App\Services\GradingService;
 use App\Services\GpaService;
@@ -85,7 +86,7 @@ class GradeController extends Controller
             return response()->json([
                 'success' => true,
                 'message' => $grades->count() . ' score(s) entered successfully.',
-                'data'    => $grades->load('gradeComponent'),
+                'data'    => $grades->each(function ($grade) { $grade->load('gradeComponent'); }),
             ], 201);
         } catch (InvalidArgumentException $e) {
             return response()->json([
@@ -162,6 +163,42 @@ class GradeController extends Controller
         ]);
     }
 
+    /**
+     * Compute totals and pass/fail for all students in a section.
+     */
+    public function finalizeCourse(TeacherCourse $teacherCourse): JsonResponse
+    {
+        // Validate that grade component weights are valid before finalizing
+        $weightValidation = $this->gradingService->validateGradeComponentWeights($teacherCourse->id);
+
+        if (!$weightValidation['valid']) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Cannot finalize: grade component weights are invalid.',
+                'errors'  => $weightValidation['errors'],
+            ], 422);
+        }
+
+        $studentIdsToUpdate = [];
+
+        \Illuminate\Support\Facades\DB::transaction(function () use ($teacherCourse, &$studentIdsToUpdate) {
+            foreach ($teacherCourse->studentCourses as $studentCourse) {
+                $result = $this->gradingService->finalizeStudentCourse($studentCourse->id);
+                $studentIdsToUpdate[] = $result->student_id;
+            }
+        });
+
+        // Update honor eligibility after finalization
+        foreach (array_unique($studentIdsToUpdate) as $studentId) {
+            $this->honorService->checkAndUpdateHonorEligibility($studentId);
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Course grades for all students finalized successfully.',
+        ]);
+    }
+
     // ── GPA Endpoints ───────────────────────────────────
 
     /**
@@ -232,6 +269,61 @@ class GradeController extends Controller
         return response()->json([
             'success' => true,
             'data'    => $result,
+        ]);
+    }
+
+    // ── GPA Overview ────────────────────────────────────
+
+    /**
+     * Get GPA overview for all students.
+     */
+    public function gpaOverview(): JsonResponse
+    {
+        $students = Student::with('user', 'program')->get();
+
+        $overview = $students->map(function ($student) {
+            $cgpaData = $this->gpaService->calculateCgpa($student->id);
+            $honorStatus = $this->honorService->isEligibleForHonor($student->id);
+            
+            // Determine Academic Standing based on AI Advising Rules
+            $standing = 'Good';
+            if ($cgpaData['cgpa'] >= 3.5) {
+                $standing = 'Excellent';
+            } elseif ($cgpaData['cgpa'] >= 3.0) {
+                $standing = 'Very Good';
+            } elseif ($cgpaData['cgpa'] >= 2.0) {
+                $standing = 'Good';
+            } else {
+                $standing = 'Probation';
+            }
+
+            // Apply Honor if eligible (Dean's list equivalent or higher rules)
+            if ($honorStatus['is_eligible']) {
+                 $standing = "Dean's List";
+            }
+
+            // Get Term GPA (from the last known semester if available)
+            $termGpa = $cgpaData['cgpa']; // Fallback
+            if (!empty($cgpaData['semesters'])) {
+                $lastSemester = end($cgpaData['semesters']);
+                $termGpa = $lastSemester['gpa'] ?? $cgpaData['cgpa'];
+            }
+
+            return [
+                'id' => 'GPA-' . current(explode('-', uniqid())), // Mock-like stable ID or frontend mapping
+                'student' => $student->user->name,
+                'studentId' => 'STU' . str_pad($student->id, 3, '0', STR_PAD_LEFT),
+                'program' => $student->program?->name,
+                'cumGPA' => $cgpaData['cgpa'],
+                'termGPA' => $termGpa,
+                'credits' => $student->credit_hours,
+                'standing' => $standing,
+            ];
+        });
+
+        return response()->json([
+            'success' => true,
+            'data'    => $overview,
         ]);
     }
 }

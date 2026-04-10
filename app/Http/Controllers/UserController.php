@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\DB;
 
 class UserController extends Controller
 {
@@ -31,8 +32,23 @@ class UserController extends Controller
             });
         }
 
-        $users = $query->with(['student', 'facultyMember', 'studentAffair'])
-                       ->paginate($request->get('per_page', 15));
+        if ($request->get('per_page') === 'all') {
+            $users = $query->with(['student', 'facultyMember', 'studentAffair', 'roles'])->get();
+        } else {
+            $users = $query->with(['student', 'facultyMember', 'studentAffair', 'roles'])
+                         ->paginate($request->get('per_page', 15));
+        }
+
+        // Append a top-level 'role' string to each user for frontend compatibility
+        $appendRole = function ($user) {
+            $user->role = $user->getRoleNames()->first() ?? '';
+            return $user;
+        };
+        if ($request->get('per_page') === 'all') {
+            $users = $users->map($appendRole);
+        } else {
+            $users->getCollection()->transform($appendRole);
+        }
 
         return response()->json([
             'success' => true,
@@ -48,13 +64,24 @@ class UserController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email',
-            'password' => 'required|string|min:8|confirmed',
-            'role' => 'required|string|in:student,faculty,student_affair,admin',
+            'password' => 'required|string|min:8',
+            'role' => 'required|string|in:student,faculty_member,student_affair,admin',
         ]);
 
-        $validated['password'] = Hash::make($validated['password']);
+        $user = DB::transaction(function () use ($validated) {
+            $user = User::create([
+                'name' => $validated['name'],
+                'email' => $validated['email'],
+                'password' => Hash::make($validated['password']),
+            ]);
 
-        $user = User::create($validated);
+            $user->assignRole($validated['role']);
+
+            return $user;
+        });
+
+        $user->load('roles');
+        $user->role = $user->getRoleNames()->first() ?? '';
 
         return response()->json([
             'success' => true,
@@ -68,7 +95,8 @@ class UserController extends Controller
      */
     public function show(User $user): JsonResponse
     {
-        $user->load(['student', 'facultyMember', 'studentAffair']);
+        $user->load(['student', 'facultyMember', 'studentAffair', 'roles']);
+        $user->role = $user->getRoleNames()->first() ?? '';
 
         return response()->json([
             'success' => true,
@@ -84,15 +112,24 @@ class UserController extends Controller
         $validated = $request->validate([
             'name' => 'sometimes|string|max:255',
             'email' => ['sometimes', 'email', Rule::unique('users')->ignore($user->id)],
-            'password' => 'sometimes|string|min:8|confirmed',
-            'role' => 'sometimes|string|in:student,faculty,student_affair,admin',
+            'password' => 'sometimes|string|min:8',
+            'role' => 'sometimes|string|in:student,faculty_member,student_affair,admin',
         ]);
 
-        if (isset($validated['password'])) {
-            $validated['password'] = Hash::make($validated['password']);
-        }
+        DB::transaction(function () use ($user, $validated) {
+            $updateData = collect($validated)->only(['name', 'email'])->toArray();
+            if (isset($validated['password'])) {
+                $updateData['password'] = Hash::make($validated['password']);
+            }
+            $user->update($updateData);
 
-        $user->update($validated);
+            if (isset($validated['role'])) {
+                $user->syncRoles([$validated['role']]);
+            }
+        });
+
+        $user->load('roles');
+        $user->role = $user->getRoleNames()->first() ?? '';
 
         return response()->json([
             'success' => true,

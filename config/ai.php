@@ -110,6 +110,12 @@ return [
             'key' => env('OPENAI_API_KEY'),
         ],
 
+        'bytez' => [
+            'driver' => 'openai',
+            'key' => env('BYTEZ_API_KEY'),
+            'url' => env('BYTEZ_URL', 'https://api.bytez.com/models/v2/openai/v1'),
+        ],
+
         'openrouter' => [
             'driver' => 'openrouter',
             'key' => env('OPENROUTER_API_KEY'),

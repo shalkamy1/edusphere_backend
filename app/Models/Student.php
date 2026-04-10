@@ -12,7 +12,7 @@ class Student extends Model
     protected $fillable = [
         'user_id',
         'credit_hours',
-        'program',
+        'program_id',
         'level',
         'is_honor_eligible',
     ];
@@ -27,6 +27,11 @@ class Student extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function program()
+    {
+        return $this->belongsTo(Program::class);
     }
 
     // One-to-Many: Student has many StudentPhones
@@ -45,5 +50,10 @@ class Student extends Model
     public function studentCourses()
     {
         return $this->hasMany(StudentCourse::class);
+    }
+
+    public function attendances()
+    {
+        return $this->hasMany(Attendance::class);
     }
 }

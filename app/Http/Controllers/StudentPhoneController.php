@@ -20,7 +20,11 @@ class StudentPhoneController extends Controller
             $query->where('student_id', $request->student_id);
         }
 
-        $phones = $query->paginate($request->get('per_page', 15));
+        if ($request->get('per_page') === 'all') {
+            $phones = $query->get();
+        } else {
+            $phones = $query->paginate($request->get('per_page', 15));
+        }
 
         return response()->json([
             'success' => true,

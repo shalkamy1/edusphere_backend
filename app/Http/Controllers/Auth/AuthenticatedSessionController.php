@@ -20,10 +20,29 @@ class AuthenticatedSessionController extends Controller
         $user = $request->user();
         $token = $user->createToken('auth_token')->plainTextToken;
 
+        // Load Spatie roles and include primary role in response
+        $user->load('roles');
+        $roleName = $user->getRoleNames()->first() ?? 'unknown';
+
+        $userData = $user->toArray();
+        $userData['role'] = $roleName;
+        
+        if ($roleName === 'faculty_member') {
+            $user->load('facultyMember');
+            if ($user->facultyMember) {
+                $userData['faculty_id'] = $user->facultyMember->id;
+            }
+        } elseif ($roleName === 'student') {
+            $user->load('student');
+            if ($user->student) {
+                $userData['student_id'] = $user->student->id;
+            }
+        }
+
         return response()->json([
             'access_token' => $token,
             'token_type' => 'Bearer',
-            'user' => $user,
+            'user' => $userData,
         ]);
     }
 

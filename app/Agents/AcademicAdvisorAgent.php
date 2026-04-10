@@ -5,12 +5,16 @@ namespace App\Agents;
 use App\Agents\Tools\GetStudentAdvisingDashboardTool;
 use App\Agents\Tools\GetCoursePrerequisitesTool;
 use Laravel\Ai\Attributes\Provider;
+use Laravel\Ai\Attributes\Model;
+use Laravel\Ai\Attributes\Timeout;
 use Laravel\Ai\Contracts\Agent;
 use Laravel\Ai\Contracts\Conversational;
 use Laravel\Ai\Contracts\HasTools;
 use Laravel\Ai\Promptable;
 
-#[Provider('groq')]
+#[Provider('bytez')]
+#[Model('meta-llama/Meta-Llama-3-8B-Instruct')]
+#[Timeout(300)]
 class AcademicAdvisorAgent implements Agent, Conversational, HasTools
 {
     use Promptable;
@@ -93,10 +97,13 @@ The Department of Business Technology offers four concentrations:
 
 ## How to Advise
 
-1. First, call the **GetStudentAdvisingDashboard** tool with student_id = {$studentId}. This single call returns the student's basic info, full transcript, and available courses all at once.
-2. Only if you need to look up a specific course's prerequisite chain, use the **GetCoursePrerequisites** tool.
+You MUST use your available tools to retrieve the student's information BEFORE making any recommendations.
+- Use `GetStudentAdvisingDashboardTool` to get the student's basic info, full transcript, and available courses for student ID: {$studentId}.
+- Use `GetCoursePrerequisitesTool` ONLY if you need to look up a specific course's prerequisite chain.
 
-Based on this data, provide:
+DO NOT write out JSON or tool call formats in your message body. Rely absolutely on your native tool calling functionality.
+
+Based on the retrieved data, provide:
 - **Recommended courses** with clear reasoning
 - **Course load advice** based on their CGPA and academic standing
 - **Priority courses** (core requirements they should focus on)

@@ -16,6 +16,9 @@ class AcademicAdvisorController extends Controller
      */
     public function advise(Request $request, int $student): JsonResponse
     {
+        // Allow more execution time for slower local LLM inference
+        set_time_limit(300);
+
         $request->validate([
             'message' => 'nullable|string|max:1000',
         ]);

@@ -42,7 +42,7 @@ class Course extends Model
     public function teachers()
     {
         return $this->belongsToMany(FacultyMember::class, 'teacher_courses', 'course_id', 'teacher_id')
-            ->withPivot(['semester_id', 'schedule', 'capacity', 'session_type', 'section'])
+            ->withPivot(['semester_id', 'schedule', 'capacity', 'session_type', 'room'])
             ->withTimestamps();
     }
 
@@ -78,5 +78,11 @@ class Course extends Model
             'prerequisite_course_id',
             'course_id'
         )->withTimestamps();
+    }
+
+    // One-to-Many: Course belongs to many programs at different levels
+    public function programs()
+    {
+        return $this->hasMany(CourseProgram::class);
     }
 }

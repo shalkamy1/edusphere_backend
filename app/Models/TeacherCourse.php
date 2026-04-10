@@ -20,6 +20,7 @@ class TeacherCourse extends Model
         'capacity',
         'duration',
         'session_type',
+        'room',
         'section',
     ];
 
@@ -61,11 +62,19 @@ class TeacherCourse extends Model
         return $this->hasMany(GradeComponent::class);
     }
 
+    public function attendanceSessions()
+    {
+        return $this->hasMany(AttendanceSession::class, 'teacher_course_id');
+    }
+
     // ── Accessors / Helpers ────────────────────────────
 
-    /** Number of currently enrolled students */
     public function enrolledCount(): int
     {
+        if (array_key_exists('enrolled_count', $this->attributes)) {
+            return (int) $this->attributes['enrolled_count'];
+        }
+
         return $this->studentCourses()
             ->where('status', 'enrolled')
             ->count();

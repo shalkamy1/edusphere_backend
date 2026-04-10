@@ -80,17 +80,8 @@
                                                                                 <li class="tocify-item level-2" data-unique="endpoints-POSTapi-logout">
                                 <a href="#endpoints-POSTapi-logout">Destroy an authenticated session.</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="endpoints-GETapi-v1-user">
-                                <a href="#endpoints-GETapi-v1-user">GET api/v1/user</a>
-                            </li>
-                                                                                <li class="tocify-item level-2" data-unique="endpoints-GETapi-v1-users">
-                                <a href="#endpoints-GETapi-v1-users">Display a listing of users.</a>
-                            </li>
                                                                                 <li class="tocify-item level-2" data-unique="endpoints-POSTapi-v1-users">
                                 <a href="#endpoints-POSTapi-v1-users">Store a newly created user.</a>
-                            </li>
-                                                                                <li class="tocify-item level-2" data-unique="endpoints-GETapi-v1-users--id-">
-                                <a href="#endpoints-GETapi-v1-users--id-">Display the specified user.</a>
                             </li>
                                                                                 <li class="tocify-item level-2" data-unique="endpoints-PUTapi-v1-users--id-">
                                 <a href="#endpoints-PUTapi-v1-users--id-">Update the specified user.</a>
@@ -343,7 +334,7 @@
     </ul>
 
     <ul class="toc-footer" id="last-updated">
-        <li>Last updated: February 26, 2026</li>
+        <li>Last updated: March 5, 2026</li>
     </ul>
 </div>
 
@@ -782,260 +773,6 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                         </form>
 
-                    <h2 id="endpoints-GETapi-v1-user">GET api/v1/user</h2>
-
-<p>
-</p>
-
-
-
-<span id="example-requests-GETapi-v1-user">
-<blockquote>Example request:</blockquote>
-
-
-<div class="bash-example">
-    <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/user" \
-    --header "Content-Type: application/json" \
-    --header "Accept: application/json"</code></pre></div>
-
-
-<div class="javascript-example">
-    <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/user"
-);
-
-const headers = {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-};
-
-fetch(url, {
-    method: "GET",
-    headers,
-}).then(response =&gt; response.json());</code></pre></div>
-
-</span>
-
-<span id="example-responses-GETapi-v1-user">
-            <blockquote>
-            <p>Example response (401):</p>
-        </blockquote>
-                <details class="annotation">
-            <summary style="cursor: pointer;">
-                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
-            </summary>
-            <pre><code class="language-http">cache-control: no-cache, private
-content-type: application/json
-access-control-allow-origin: http://localhost:3000
-access-control-allow-credentials: true
- </code></pre></details>         <pre>
-
-<code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;Unauthenticated. Please provide a valid token.&quot;
-}</code>
- </pre>
-    </span>
-<span id="execution-results-GETapi-v1-user" hidden>
-    <blockquote>Received response<span
-                id="execution-response-status-GETapi-v1-user"></span>:
-    </blockquote>
-    <pre class="json"><code id="execution-response-content-GETapi-v1-user"
-      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
-</span>
-<span id="execution-error-GETapi-v1-user" hidden>
-    <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-GETapi-v1-user">
-
-Tip: Check that you&#039;re properly connected to the network.
-If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
-You can check the Dev Tools console for debugging information.</code></pre>
-</span>
-<form id="form-GETapi-v1-user" data-method="GET"
-      data-path="api/v1/user"
-      data-authed="0"
-      data-hasfiles="0"
-      data-isarraybody="0"
-      autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('GETapi-v1-user', this);">
-    <h3>
-        Request&nbsp;&nbsp;&nbsp;
-                    <button type="button"
-                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-GETapi-v1-user"
-                    onclick="tryItOut('GETapi-v1-user');">Try it out ⚡
-            </button>
-            <button type="button"
-                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-GETapi-v1-user"
-                    onclick="cancelTryOut('GETapi-v1-user');" hidden>Cancel 🛑
-            </button>&nbsp;&nbsp;
-            <button type="submit"
-                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-GETapi-v1-user"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
-            </button>
-            </h3>
-            <p>
-            <small class="badge badge-green">GET</small>
-            <b><code>api/v1/user</code></b>
-        </p>
-                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
-                                <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
-&nbsp;
- &nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="GETapi-v1-user"
-               value="application/json"
-               data-component="header">
-    <br>
-<p>Example: <code>application/json</code></p>
-            </div>
-                                <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
-&nbsp;
- &nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="GETapi-v1-user"
-               value="application/json"
-               data-component="header">
-    <br>
-<p>Example: <code>application/json</code></p>
-            </div>
-                        </form>
-
-                    <h2 id="endpoints-GETapi-v1-users">Display a listing of users.</h2>
-
-<p>
-</p>
-
-
-
-<span id="example-requests-GETapi-v1-users">
-<blockquote>Example request:</blockquote>
-
-
-<div class="bash-example">
-    <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/users" \
-    --header "Content-Type: application/json" \
-    --header "Accept: application/json"</code></pre></div>
-
-
-<div class="javascript-example">
-    <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/users"
-);
-
-const headers = {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-};
-
-fetch(url, {
-    method: "GET",
-    headers,
-}).then(response =&gt; response.json());</code></pre></div>
-
-</span>
-
-<span id="example-responses-GETapi-v1-users">
-            <blockquote>
-            <p>Example response (401):</p>
-        </blockquote>
-                <details class="annotation">
-            <summary style="cursor: pointer;">
-                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
-            </summary>
-            <pre><code class="language-http">cache-control: no-cache, private
-content-type: application/json
-access-control-allow-origin: http://localhost:3000
-access-control-allow-credentials: true
- </code></pre></details>         <pre>
-
-<code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;Unauthenticated. Please provide a valid token.&quot;
-}</code>
- </pre>
-    </span>
-<span id="execution-results-GETapi-v1-users" hidden>
-    <blockquote>Received response<span
-                id="execution-response-status-GETapi-v1-users"></span>:
-    </blockquote>
-    <pre class="json"><code id="execution-response-content-GETapi-v1-users"
-      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
-</span>
-<span id="execution-error-GETapi-v1-users" hidden>
-    <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-GETapi-v1-users">
-
-Tip: Check that you&#039;re properly connected to the network.
-If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
-You can check the Dev Tools console for debugging information.</code></pre>
-</span>
-<form id="form-GETapi-v1-users" data-method="GET"
-      data-path="api/v1/users"
-      data-authed="0"
-      data-hasfiles="0"
-      data-isarraybody="0"
-      autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('GETapi-v1-users', this);">
-    <h3>
-        Request&nbsp;&nbsp;&nbsp;
-                    <button type="button"
-                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-GETapi-v1-users"
-                    onclick="tryItOut('GETapi-v1-users');">Try it out ⚡
-            </button>
-            <button type="button"
-                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-GETapi-v1-users"
-                    onclick="cancelTryOut('GETapi-v1-users');" hidden>Cancel 🛑
-            </button>&nbsp;&nbsp;
-            <button type="submit"
-                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-GETapi-v1-users"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
-            </button>
-            </h3>
-            <p>
-            <small class="badge badge-green">GET</small>
-            <b><code>api/v1/users</code></b>
-        </p>
-                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
-                                <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
-&nbsp;
- &nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="GETapi-v1-users"
-               value="application/json"
-               data-component="header">
-    <br>
-<p>Example: <code>application/json</code></p>
-            </div>
-                                <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
-&nbsp;
- &nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="GETapi-v1-users"
-               value="application/json"
-               data-component="header">
-    <br>
-<p>Example: <code>application/json</code></p>
-            </div>
-                        </form>
-
                     <h2 id="endpoints-POSTapi-v1-users">Store a newly created user.</h2>
 
 <p>
@@ -1056,7 +793,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"name\": \"b\",
     \"email\": \"zbailey@example.net\",
     \"password\": \"-0pBNvYgxw\",
-    \"role\": \"student_affair\"
+    \"role\": \"admin\"
 }"
 </code></pre></div>
 
@@ -1075,7 +812,7 @@ let body = {
     "name": "b",
     "email": "zbailey@example.net",
     "password": "-0pBNvYgxw",
-    "role": "student_affair"
+    "role": "admin"
 };
 
 fetch(url, {
@@ -1203,154 +940,14 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="role"                data-endpoint="POSTapi-v1-users"
-               value="student_affair"
+               value="admin"
                data-component="body">
     <br>
-<p>Example: <code>student_affair</code></p>
+<p>Example: <code>admin</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>student</code></li> <li><code>faculty</code></li> <li><code>student_affair</code></li> <li><code>admin</code></li></ul>
         </div>
         </form>
-
-                    <h2 id="endpoints-GETapi-v1-users--id-">Display the specified user.</h2>
-
-<p>
-</p>
-
-
-
-<span id="example-requests-GETapi-v1-users--id-">
-<blockquote>Example request:</blockquote>
-
-
-<div class="bash-example">
-    <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/users/1" \
-    --header "Content-Type: application/json" \
-    --header "Accept: application/json"</code></pre></div>
-
-
-<div class="javascript-example">
-    <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/users/1"
-);
-
-const headers = {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-};
-
-fetch(url, {
-    method: "GET",
-    headers,
-}).then(response =&gt; response.json());</code></pre></div>
-
-</span>
-
-<span id="example-responses-GETapi-v1-users--id-">
-            <blockquote>
-            <p>Example response (401):</p>
-        </blockquote>
-                <details class="annotation">
-            <summary style="cursor: pointer;">
-                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
-            </summary>
-            <pre><code class="language-http">cache-control: no-cache, private
-content-type: application/json
-access-control-allow-origin: http://localhost:3000
-access-control-allow-credentials: true
- </code></pre></details>         <pre>
-
-<code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;Unauthenticated. Please provide a valid token.&quot;
-}</code>
- </pre>
-    </span>
-<span id="execution-results-GETapi-v1-users--id-" hidden>
-    <blockquote>Received response<span
-                id="execution-response-status-GETapi-v1-users--id-"></span>:
-    </blockquote>
-    <pre class="json"><code id="execution-response-content-GETapi-v1-users--id-"
-      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
-</span>
-<span id="execution-error-GETapi-v1-users--id-" hidden>
-    <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-GETapi-v1-users--id-">
-
-Tip: Check that you&#039;re properly connected to the network.
-If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
-You can check the Dev Tools console for debugging information.</code></pre>
-</span>
-<form id="form-GETapi-v1-users--id-" data-method="GET"
-      data-path="api/v1/users/{id}"
-      data-authed="0"
-      data-hasfiles="0"
-      data-isarraybody="0"
-      autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('GETapi-v1-users--id-', this);">
-    <h3>
-        Request&nbsp;&nbsp;&nbsp;
-                    <button type="button"
-                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-GETapi-v1-users--id-"
-                    onclick="tryItOut('GETapi-v1-users--id-');">Try it out ⚡
-            </button>
-            <button type="button"
-                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-GETapi-v1-users--id-"
-                    onclick="cancelTryOut('GETapi-v1-users--id-');" hidden>Cancel 🛑
-            </button>&nbsp;&nbsp;
-            <button type="submit"
-                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-GETapi-v1-users--id-"
-                    data-initial-text="Send Request 💥"
-                    data-loading-text="⏱ Sending..."
-                    hidden>Send Request 💥
-            </button>
-            </h3>
-            <p>
-            <small class="badge badge-green">GET</small>
-            <b><code>api/v1/users/{id}</code></b>
-        </p>
-                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
-                                <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
-&nbsp;
- &nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="GETapi-v1-users--id-"
-               value="application/json"
-               data-component="header">
-    <br>
-<p>Example: <code>application/json</code></p>
-            </div>
-                                <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
-&nbsp;
- &nbsp;
- &nbsp;
-                <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="GETapi-v1-users--id-"
-               value="application/json"
-               data-component="header">
-    <br>
-<p>Example: <code>application/json</code></p>
-            </div>
-                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
-                    <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>id</code></b>&nbsp;&nbsp;
-<small>integer</small>&nbsp;
- &nbsp;
- &nbsp;
-                <input type="number" style="display: none"
-               step="any"               name="id"                data-endpoint="GETapi-v1-users--id-"
-               value="1"
-               data-component="url">
-    <br>
-<p>The ID of the user. Example: <code>1</code></p>
-            </div>
-                    </form>
 
                     <h2 id="endpoints-PUTapi-v1-users--id-">Update the specified user.</h2>
 
@@ -1365,21 +962,21 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost:8000/api/v1/users/1" \
+    "http://localhost:8000/api/v1/users/16" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
     \"name\": \"b\",
     \"email\": \"zbailey@example.net\",
     \"password\": \"-0pBNvYgxw\",
-    \"role\": \"student\"
+    \"role\": \"faculty\"
 }"
 </code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/users/1"
+    "http://localhost:8000/api/v1/users/16"
 );
 
 const headers = {
@@ -1391,7 +988,7 @@ let body = {
     "name": "b",
     "email": "zbailey@example.net",
     "password": "-0pBNvYgxw",
-    "role": "student"
+    "role": "faculty"
 };
 
 fetch(url, {
@@ -1487,10 +1084,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="number" style="display: none"
                step="any"               name="id"                data-endpoint="PUTapi-v1-users--id-"
-               value="1"
+               value="16"
                data-component="url">
     <br>
-<p>The ID of the user. Example: <code>1</code></p>
+<p>The ID of the user. Example: <code>16</code></p>
             </div>
                             <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
@@ -1536,10 +1133,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="role"                data-endpoint="PUTapi-v1-users--id-"
-               value="student"
+               value="faculty"
                data-component="body">
     <br>
-<p>Example: <code>student</code></p>
+<p>Example: <code>faculty</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>student</code></li> <li><code>faculty</code></li> <li><code>student_affair</code></li> <li><code>admin</code></li></ul>
         </div>
@@ -1558,14 +1155,14 @@ Must be one of:
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request DELETE \
-    "http://localhost:8000/api/v1/users/1" \
+    "http://localhost:8000/api/v1/users/16" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/users/1"
+    "http://localhost:8000/api/v1/users/16"
 );
 
 const headers = {
@@ -1661,10 +1258,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="number" style="display: none"
                step="any"               name="id"                data-endpoint="DELETEapi-v1-users--id-"
-               value="1"
+               value="16"
                data-component="url">
     <br>
-<p>The ID of the user. Example: <code>1</code></p>
+<p>The ID of the user. Example: <code>16</code></p>
             </div>
                     </form>
 
@@ -2555,7 +2152,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --data "{
     \"user_id\": \"architecto\",
     \"department\": \"n\",
-    \"employment_type\": \"full_time\"
+    \"employment_type\": \"part_time\"
 }"
 </code></pre></div>
 
@@ -2573,7 +2170,7 @@ const headers = {
 let body = {
     "user_id": "architecto",
     "department": "n",
-    "employment_type": "full_time"
+    "employment_type": "part_time"
 };
 
 fetch(url, {
@@ -2689,10 +2286,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="employment_type"                data-endpoint="POSTapi-v1-faculty-members"
-               value="full_time"
+               value="part_time"
                data-component="body">
     <br>
-<p>Example: <code>full_time</code></p>
+<p>Example: <code>part_time</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>full_time</code></li> <li><code>part_time</code></li> <li><code>contract</code></li></ul>
         </div>
@@ -5437,11 +5034,11 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --data "{
     \"student_id\": \"architecto\",
     \"teacher_course_id\": \"architecto\",
-    \"status\": \"completed\",
+    \"status\": \"dropped\",
     \"total_score\": 22,
     \"letter_grade\": \"g\",
     \"grade_points\": 2,
-    \"registered_at\": \"2026-02-26T11:55:41\"
+    \"registered_at\": \"2026-03-05T22:55:36\"
 }"
 </code></pre></div>
 
@@ -5459,11 +5056,11 @@ const headers = {
 let body = {
     "student_id": "architecto",
     "teacher_course_id": "architecto",
-    "status": "completed",
+    "status": "dropped",
     "total_score": 22,
     "letter_grade": "g",
     "grade_points": 2,
-    "registered_at": "2026-02-26T11:55:41"
+    "registered_at": "2026-03-05T22:55:36"
 };
 
 fetch(url, {
@@ -5579,10 +5176,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="status"                data-endpoint="POSTapi-v1-student-courses"
-               value="completed"
+               value="dropped"
                data-component="body">
     <br>
-<p>Example: <code>completed</code></p>
+<p>Example: <code>dropped</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>enrolled</code></li> <li><code>completed</code></li> <li><code>dropped</code></li> <li><code>failed</code></li></ul>
         </div>
@@ -5629,10 +5226,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="registered_at"                data-endpoint="POSTapi-v1-student-courses"
-               value="2026-02-26T11:55:41"
+               value="2026-03-05T22:55:36"
                data-component="body">
     <br>
-<p>Must be a valid date. Example: <code>2026-02-26T11:55:41</code></p>
+<p>Must be a valid date. Example: <code>2026-03-05T22:55:36</code></p>
         </div>
         </form>
 
@@ -5793,7 +5390,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"status\": \"dropped\",
+    \"status\": \"completed\",
     \"total_score\": 1,
     \"letter_grade\": \"n\",
     \"grade_points\": 3
@@ -5812,7 +5409,7 @@ const headers = {
 };
 
 let body = {
-    "status": "dropped",
+    "status": "completed",
     "total_score": 1,
     "letter_grade": "n",
     "grade_points": 3
@@ -5924,10 +5521,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="status"                data-endpoint="PUTapi-v1-student-courses--id-"
-               value="dropped"
+               value="completed"
                data-component="body">
     <br>
-<p>Example: <code>dropped</code></p>
+<p>Example: <code>completed</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>enrolled</code></li> <li><code>completed</code></li> <li><code>dropped</code></li> <li><code>failed</code></li></ul>
         </div>
@@ -6924,7 +6521,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"student_id\": \"architecto\",
     \"request_type\": \"n\",
     \"details\": \"architecto\",
-    \"status\": \"rejected\",
+    \"status\": \"in_progress\",
     \"comment\": \"architecto\"
 }"
 </code></pre></div>
@@ -6944,7 +6541,7 @@ let body = {
     "student_id": "architecto",
     "request_type": "n",
     "details": "architecto",
-    "status": "rejected",
+    "status": "in_progress",
     "comment": "architecto"
 };
 
@@ -7085,10 +6682,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="status"                data-endpoint="POSTapi-v1-student-requests"
-               value="rejected"
+               value="in_progress"
                data-component="body">
     <br>
-<p>Example: <code>rejected</code></p>
+<p>Example: <code>in_progress</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>pending</code></li> <li><code>approved</code></li> <li><code>rejected</code></li> <li><code>in_progress</code></li></ul>
         </div>
@@ -7265,7 +6862,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --data "{
     \"request_type\": \"b\",
     \"details\": \"architecto\",
-    \"status\": \"in_progress\",
+    \"status\": \"approved\",
     \"comment\": \"architecto\"
 }"
 </code></pre></div>
@@ -7284,7 +6881,7 @@ const headers = {
 let body = {
     "request_type": "b",
     "details": "architecto",
-    "status": "in_progress",
+    "status": "approved",
     "comment": "architecto"
 };
 
@@ -7430,10 +7027,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="status"                data-endpoint="PUTapi-v1-student-requests--id-"
-               value="in_progress"
+               value="approved"
                data-component="body">
     <br>
-<p>Example: <code>in_progress</code></p>
+<p>Example: <code>approved</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>pending</code></li> <li><code>approved</code></li> <li><code>rejected</code></li> <li><code>in_progress</code></li></ul>
         </div>
@@ -7721,10 +7318,12 @@ You can check the Dev Tools console for debugging information.</code></pre>
     \"semester_id\": \"architecto\",
     \"teacher_id\": \"architecto\",
     \"course_id\": \"architecto\",
-    \"schedule\": \"11:55\",
+    \"schedule\": \"22:55\",
+    \"day\": \"Sunday\",
     \"capacity\": 22,
-    \"session_type\": \"lecture\",
-    \"section\": \"gzmiyv\"
+    \"duration\": 7,
+    \"session_type\": \"seminar\",
+    \"section\": \"zmiyvd\"
 }"
 </code></pre></div>
 
@@ -7743,10 +7342,12 @@ let body = {
     "semester_id": "architecto",
     "teacher_id": "architecto",
     "course_id": "architecto",
-    "schedule": "11:55",
+    "schedule": "22:55",
+    "day": "Sunday",
     "capacity": 22,
-    "session_type": "lecture",
-    "section": "gzmiyv"
+    "duration": 7,
+    "session_type": "seminar",
+    "section": "zmiyvd"
 };
 
 fetch(url, {
@@ -7874,10 +7475,24 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="schedule"                data-endpoint="POSTapi-v1-teacher-courses"
-               value="11:55"
+               value="22:55"
                data-component="body">
     <br>
-<p>Must be a valid date in the format <code>H:i</code>. Example: <code>11:55</code></p>
+<p>Must be a valid date in the format <code>H:i</code>. Example: <code>22:55</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>day</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="day"                data-endpoint="POSTapi-v1-teacher-courses"
+               value="Sunday"
+               data-component="body">
+    <br>
+<p>Example: <code>Sunday</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>Saturday</code></li> <li><code>Sunday</code></li> <li><code>Monday</code></li> <li><code>Tuesday</code></li> <li><code>Wednesday</code></li> <li><code>Thursday</code></li></ul>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>capacity</code></b>&nbsp;&nbsp;
@@ -7892,16 +7507,28 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <p>Must be at least 1. Example: <code>22</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>duration</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="duration"                data-endpoint="POSTapi-v1-teacher-courses"
+               value="7"
+               data-component="body">
+    <br>
+<p>Must be at least 30. Must not be greater than 360. Example: <code>7</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>session_type</code></b>&nbsp;&nbsp;
 <small>string</small>&nbsp;
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
                               name="session_type"                data-endpoint="POSTapi-v1-teacher-courses"
-               value="lecture"
+               value="seminar"
                data-component="body">
     <br>
-<p>Example: <code>lecture</code></p>
+<p>Example: <code>seminar</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>lecture</code></li> <li><code>lab</code></li> <li><code>tutorial</code></li> <li><code>seminar</code></li></ul>
         </div>
@@ -7912,10 +7539,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="section"                data-endpoint="POSTapi-v1-teacher-courses"
-               value="gzmiyv"
+               value="zmiyvd"
                data-component="body">
     <br>
-<p>Must not be greater than 10 characters. Example: <code>gzmiyv</code></p>
+<p>Must not be greater than 10 characters. Example: <code>zmiyvd</code></p>
         </div>
         </form>
 
@@ -8076,10 +7703,12 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"schedule\": \"11:55\",
+    \"schedule\": \"22:55\",
+    \"day\": \"Thursday\",
     \"capacity\": 16,
-    \"session_type\": \"seminar\",
-    \"section\": \"ngzmiy\"
+    \"duration\": 22,
+    \"session_type\": \"tutorial\",
+    \"section\": \"gzmiyv\"
 }"
 </code></pre></div>
 
@@ -8095,10 +7724,12 @@ const headers = {
 };
 
 let body = {
-    "schedule": "11:55",
+    "schedule": "22:55",
+    "day": "Thursday",
     "capacity": 16,
-    "session_type": "seminar",
-    "section": "ngzmiy"
+    "duration": 22,
+    "session_type": "tutorial",
+    "section": "gzmiyv"
 };
 
 fetch(url, {
@@ -8207,10 +7838,24 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="schedule"                data-endpoint="PUTapi-v1-teacher-courses--id-"
-               value="11:55"
+               value="22:55"
                data-component="body">
     <br>
-<p>Must be a valid date in the format <code>H:i</code>. Example: <code>11:55</code></p>
+<p>Must be a valid date in the format <code>H:i</code>. Example: <code>22:55</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>day</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="day"                data-endpoint="PUTapi-v1-teacher-courses--id-"
+               value="Thursday"
+               data-component="body">
+    <br>
+<p>Example: <code>Thursday</code></p>
+Must be one of:
+<ul style="list-style-type: square;"><li><code>Saturday</code></li> <li><code>Sunday</code></li> <li><code>Monday</code></li> <li><code>Tuesday</code></li> <li><code>Wednesday</code></li> <li><code>Thursday</code></li></ul>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>capacity</code></b>&nbsp;&nbsp;
@@ -8225,16 +7870,28 @@ You can check the Dev Tools console for debugging information.</code></pre>
 <p>Must be at least 1. Example: <code>16</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
+            <b style="line-height: 2;"><code>duration</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="duration"                data-endpoint="PUTapi-v1-teacher-courses--id-"
+               value="22"
+               data-component="body">
+    <br>
+<p>Must be at least 30. Must not be greater than 360. Example: <code>22</code></p>
+        </div>
+                <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>session_type</code></b>&nbsp;&nbsp;
 <small>string</small>&nbsp;
 <i>optional</i> &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
                               name="session_type"                data-endpoint="PUTapi-v1-teacher-courses--id-"
-               value="seminar"
+               value="tutorial"
                data-component="body">
     <br>
-<p>Example: <code>seminar</code></p>
+<p>Example: <code>tutorial</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>lecture</code></li> <li><code>lab</code></li> <li><code>tutorial</code></li> <li><code>seminar</code></li></ul>
         </div>
@@ -8245,10 +7902,10 @@ Must be one of:
  &nbsp;
                 <input type="text" style="display: none"
                               name="section"                data-endpoint="PUTapi-v1-teacher-courses--id-"
-               value="ngzmiy"
+               value="gzmiyv"
                data-component="body">
     <br>
-<p>Must not be greater than 10 characters. Example: <code>ngzmiy</code></p>
+<p>Must not be greater than 10 characters. Example: <code>gzmiyv</code></p>
         </div>
         </form>
 
@@ -9026,10 +8683,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
     --header "Accept: application/json" \
     --data "{
     \"name\": \"b\",
-    \"type\": \"participation\",
+    \"type\": \"other\",
     \"max_score\": 39,
     \"weight_percentage\": 7,
-    \"is_active\": false
+    \"is_active\": true
 }"
 </code></pre></div>
 
@@ -9046,10 +8703,10 @@ const headers = {
 
 let body = {
     "name": "b",
-    "type": "participation",
+    "type": "other",
     "max_score": 39,
     "weight_percentage": 7,
-    "is_active": false
+    "is_active": true
 };
 
 fetch(url, {
@@ -9166,10 +8823,10 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
                 <input type="text" style="display: none"
                               name="type"                data-endpoint="PUTapi-v1-grade-components--grade_component_id-"
-               value="participation"
+               value="other"
                data-component="body">
     <br>
-<p>Example: <code>participation</code></p>
+<p>Example: <code>other</code></p>
 Must be one of:
 <ul style="list-style-type: square;"><li><code>final_exam</code></li> <li><code>midterm</code></li> <li><code>quiz</code></li> <li><code>assignment</code></li> <li><code>participation</code></li> <li><code>lab_exam</code></li> <li><code>other</code></li></ul>
         </div>
@@ -9217,7 +8874,7 @@ Must be one of:
             <code>false</code>
         </label>
     <br>
-<p>Example: <code>false</code></p>
+<p>Example: <code>true</code></p>
         </div>
         </form>
 

@@ -25,7 +25,7 @@ class FacultyMember extends Model
     public function courses()
     {
         return $this->belongsToMany(Course::class, 'teacher_courses', 'teacher_id', 'course_id')
-            ->withPivot(['semester_id', 'schedule', 'capacity', 'session_type', 'section'])
+            ->withPivot(['semester_id', 'schedule', 'capacity', 'session_type', 'room'])
             ->withTimestamps();
     }
 

@@ -24,6 +24,9 @@ class StoreCourseRequest extends FormRequest
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
             'credit_hours' => 'required|integer|min:1|max:6',
+            'programs' => 'nullable|array',
+            'programs.*.program' => 'nullable|string|max:50',
+            'programs.*.level' => 'required|integer|min:1',
             'prerequisites' => 'nullable|array',
             'prerequisites.*' => 'exists:courses,id',
         ];

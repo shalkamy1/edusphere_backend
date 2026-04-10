@@ -12,6 +12,7 @@ use App\Http\Controllers\StudentCourseController;
 use App\Http\Controllers\StudentPhoneController;
 use App\Http\Controllers\StudentRequestController;
 use App\Http\Controllers\TeacherCourseController;
+use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Admin\RoleController;
@@ -22,6 +23,7 @@ use App\Http\Controllers\Student\CourseRegistrationController;
 use App\Http\Controllers\GradeComponentController;
 use App\Http\Controllers\GradeController;
 use App\Http\Controllers\AcademicAdvisorController;
+use App\Http\Controllers\SemesterController;
 
 /*
 |--------------------------------------------------------------------------
@@ -73,9 +75,21 @@ Route::prefix('v1')->group(function () {
         Route::apiResource('student-phones', StudentPhoneController::class);
         Route::apiResource('student-requests', StudentRequestController::class);
         Route::apiResource('teacher-courses', TeacherCourseController::class);
+        Route::apiResource('semesters', SemesterController::class);
 
         // Available courses for a specific student (prerequisite + schedule check)
         Route::get('students/{student}/available-courses', [CourseRegistrationController::class, 'availableCoursesForStudent']);
+
+        /*
+        |----------------------------------------------------------------------
+        | Attendance & QR Code (nested under teacher-courses)
+        |----------------------------------------------------------------------
+        */
+        Route::get('teacher-courses/{teacher_course}/attendance-sessions', [AttendanceController::class, 'getSessions']);
+        Route::post('teacher-courses/{teacher_course}/attendance-sessions', [AttendanceController::class, 'generateSession']);
+        Route::get('attendance-sessions/{attendance_session}', [AttendanceController::class, 'getSessionDetails']);
+        Route::post('attendance/scan', [AttendanceController::class, 'scanQR']);
+        Route::post('attendance-sessions/{attendance_session}/refresh', [AttendanceController::class, 'refreshToken']);
 
         /*
         |----------------------------------------------------------------------
@@ -97,6 +111,7 @@ Route::prefix('v1')->group(function () {
         Route::post('grades/bulk', [GradeController::class, 'bulkStore']);
         Route::get('student-courses/{student_course}/grades', [GradeController::class, 'showStudentGrades']);
         Route::post('student-courses/{student_course}/finalize', [GradeController::class, 'finalize']);
+        Route::post('teacher-courses/{teacher_course}/finalize-grades', [GradeController::class, 'finalizeCourse']);
 
         /*
         |----------------------------------------------------------------------
@@ -106,8 +121,10 @@ Route::prefix('v1')->group(function () {
         Route::get('students/{student}/gpa/{semester}', [GradeController::class, 'semesterGpa']);
         Route::get('students/{student}/cgpa', [GradeController::class, 'cgpa']);
         Route::get('students/{student}/transcript', [GradeController::class, 'transcript']);
+        Route::get('students/{student}/curriculum', [\App\Http\Controllers\CurriculumController::class, 'show']);
         Route::get('students/{student}/graduation-percentage', [GradeController::class, 'graduationPercentage']);
         Route::get('students/{student}/honor-status', [GradeController::class, 'honorStatus']);
+        Route::get('gpa-overview', [GradeController::class, 'gpaOverview']);
 
         // Academic Advisor AI
         Route::post('advisor/recommend/{student}', [AcademicAdvisorController::class, 'advise']);
@@ -122,8 +139,20 @@ Route::prefix('v1')->group(function () {
     Route::prefix('student')
         ->middleware(['auth:sanctum', 'role:student'])
         ->group(function () {
+            // Course Registration
             Route::get('/registration/courses', [CourseRegistrationController::class, 'availableCourses']);
             Route::post('/registration/register', [CourseRegistrationController::class, 'register']);
+
+            // Timetable & Schedule
+            Route::get('/schedule', [\App\Http\Controllers\Student\TimetableController::class, 'index']);
+            Route::get('/schedule/today', [\App\Http\Controllers\Student\TimetableController::class, 'today']);
+
+            // Service Requests
+            Route::get('/requests', [\App\Http\Controllers\Student\ServiceRequestController::class, 'index']);
+            Route::post('/requests', [\App\Http\Controllers\Student\ServiceRequestController::class, 'store']);
+
+            // Warnings
+            Route::get('/warnings', [\App\Http\Controllers\Student\WarningController::class, 'index']);
         });
 
     /*

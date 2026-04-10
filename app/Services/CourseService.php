@@ -11,7 +11,7 @@ class CourseService
     /**
      * Get paginated courses with optional filters.
      */
-    public function list(array $filters = [], int $perPage = 15): LengthAwarePaginator
+    public function list(array $filters = [], mixed $perPage = 15)
     {
         $query = Course::query();
 
@@ -29,7 +29,11 @@ class CourseService
             $query->where('credit_hours', $filters['credit_hours']);
         }
 
-        return $query->with(['prerequisites', 'materials'])->paginate($perPage);
+        if ($perPage === 'all') {
+            return $query->with(['prerequisites', 'materials', 'programs'])->get();
+        }
+
+        return $query->with(['prerequisites', 'materials', 'programs'])->paginate((int) $perPage);
     }
 
     /**
@@ -49,7 +53,11 @@ class CourseService
                 $course->prerequisites()->sync($data['prerequisites']);
             }
 
-            $course->load('prerequisites');
+            if (array_key_exists('programs', $data) && is_array($data['programs'])) {
+                $course->programs()->createMany($data['programs']);
+            }
+
+            $course->load(['prerequisites', 'programs']);
 
             return $course;
         });
@@ -72,7 +80,12 @@ class CourseService
                 $course->prerequisites()->sync($data['prerequisites'] ?? []);
             }
 
-            $course->load('prerequisites');
+            if (array_key_exists('programs', $data) && is_array($data['programs'])) {
+                $course->programs()->delete();
+                $course->programs()->createMany($data['programs']);
+            }
+
+            $course->load(['prerequisites', 'programs']);
 
             return $course;
         });
@@ -91,6 +104,6 @@ class CourseService
      */
     public function find(Course $course): Course
     {
-        return $course->load(['prerequisites', 'requiredFor', 'materials', 'teachers', 'teacherCourses.semester']);
+        return $course->load(['prerequisites', 'requiredFor', 'materials', 'teachers', 'teacherCourses.semester', 'programs']);
     }
 }

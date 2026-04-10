@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Student;
 
 use App\Exceptions\Registration\AlreadyRegisteredException;
 use App\Exceptions\Registration\CapacityExceededException;
+use App\Exceptions\Registration\CreditLimitExceededException;
 use App\Exceptions\Registration\PrerequisiteNotSatisfiedException;
 use App\Exceptions\Registration\RegistrationPeriodClosedException;
 use App\Exceptions\Registration\ScheduleConflictException;
@@ -13,13 +14,15 @@ use App\Models\Semester;
 use App\Models\Student;
 use App\Models\TeacherCourse;
 use App\Services\StudentCourseRegistrationService;
+use App\Services\GpaService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class CourseRegistrationController extends Controller
 {
     public function __construct(
-        private StudentCourseRegistrationService $registrationService
+        private StudentCourseRegistrationService $registrationService,
+        private GpaService $gpaService
     ) {}
 
     /**
@@ -38,17 +41,122 @@ class CourseRegistrationController extends Controller
             ], 404);
         }
 
-        // Get all sections offered this semester
+        // Check registration period once (not per-section)
+        $registrationOpen = $activeSemester->isRegistrationOpen();
+
+        // Get all sections offered this semester, filtered by the student's program
+        $student = $request->user()->student;
+        $studentProgramId = $student->program_id;
+
+        // Calculate CGPA and max credits
+        $cgpaData = $this->gpaService->calculateCgpa($student->id);
+        $cgpa = $cgpaData['cgpa'] ?? 0;
+        $earnedCreditsCount = $cgpaData['total_credits'] ?? 0;
+        $maxCredits = ($earnedCreditsCount > 0 && $cgpa < 2.0) ? 12 : 18;
+
+        // Pre-fetch valid course IDs for this student's program (1 query)
+        $programCourseIds = \App\Models\CourseProgram::where('program_id', $studentProgramId)
+            ->pluck('course_id')->toArray();
+        // Add courses that have NO program assignment (general/shared courses)
+        $generalCourseIds = \App\Models\Course::whereDoesntHave('programs')
+            ->pluck('id')->toArray();
+        $validCourseIds = array_unique(array_merge($programCourseIds, $generalCourseIds));
+
         $sections = TeacherCourse::with([
                 'course:id,code,title,credit_hours,description',
                 'course.prerequisites:id,code,title',
                 'teacher.user:id,name',
             ])
+            ->withCount(['studentCourses as enrolled_count' => function ($q) {
+                $q->whereIn('status', ['enrolled', 'registered']);
+            }])
             ->where('semester_id', $activeSemester->id)
+            ->whereIn('course_id', $validCourseIds)
             ->get();
 
-        $availableSections = $sections->map(function ($section) use ($studentId) {
-            $eligibility = $this->registrationService->canRegister($studentId, $section->id);
+        // Pre-fetch: completed course IDs for prerequisite checks (1 query)
+        $completedCourseIds = \App\Models\StudentCourse::where('student_id', $studentId)
+            ->where('status', 'completed')
+            ->join('teacher_courses', 'student_courses.teacher_course_id', '=', 'teacher_courses.id')
+            ->pluck('teacher_courses.course_id')
+            ->unique()
+            ->toArray();
+
+        // Pre-fetch: currently enrolled/completed course IDs to prevent re-registration (1 query)
+        $enrolledOrCompletedCourseIds = \App\Models\StudentCourse::where('student_id', $studentId)
+            ->whereIn('status', ['enrolled', 'completed'])
+            ->join('teacher_courses', 'student_courses.teacher_course_id', '=', 'teacher_courses.id')
+            ->pluck('teacher_courses.course_id')
+            ->unique()
+            ->toArray();
+
+        // Pre-fetch: student's current enrolled section schedules (1 query via join)
+        $enrolledSectionIds = \App\Models\StudentCourse::where('student_id', $studentId)
+            ->where('status', 'enrolled')
+            ->pluck('teacher_course_id')
+            ->toArray();
+        $enrolledSchedule = TeacherCourse::whereIn('id', $enrolledSectionIds)
+            ->where('semester_id', $activeSemester->id)
+            ->with('course:id,code,title,credit_hours')
+            ->get(['id', 'course_id', 'day', 'schedule', 'duration']);
+
+        $currentEnrolledCredits = $enrolledSchedule->sum(fn($section) => $section->course->credit_hours ?? 0);
+
+        $availableSections = $sections->map(function ($section) use (
+            $studentId, $registrationOpen, $completedCourseIds,
+            $enrolledOrCompletedCourseIds, $enrolledSchedule,
+            $maxCredits, $currentEnrolledCredits
+        ) {
+            $errors = [];
+
+            // 1. Registration period
+            if (!$registrationOpen) {
+                $errors[] = 'Registration period is closed.';
+            }
+
+            // 2. Already enrolled/completed this course
+            if (in_array($section->course_id, $enrolledOrCompletedCourseIds)) {
+                return null; // Do not even show this course to the student
+            }
+
+            // 3. Prerequisites
+            if ($section->course->prerequisites->isNotEmpty()) {
+                $missing = $section->course->prerequisites->filter(function ($prereq) use ($completedCourseIds) {
+                    return !in_array($prereq->id, $completedCourseIds);
+                });
+                if ($missing->isNotEmpty()) {
+                    return null; // Missing prereqs, hide from catalog entirely
+                }
+            }
+
+            // 4. Capacity
+            $enrolledCount = $section->enrolled_count ?? 0;
+            if ($enrolledCount >= $section->capacity) {
+                $errors[] = 'This section is full.';
+            }
+
+            // 5. Schedule conflict (inline check using pre-fetched data)
+            if ($section->schedule && $section->day) {
+                $targetStart = strtotime($section->schedule->format('H:i'));
+                $targetEnd = $targetStart + (($section->duration ?? 50) * 60);
+
+                foreach ($enrolledSchedule as $existing) {
+                    if ($existing->day !== $section->day || !$existing->schedule) continue;
+                    $exStart = strtotime($existing->schedule->format('H:i'));
+                    $exEnd = $exStart + (($existing->duration ?? 50) * 60);
+                    if ($targetStart < $exEnd && $exStart < $targetEnd) {
+                        $conflictCode = $existing->course->code ?? 'Unknown';
+                        $errors[] = "Schedule conflict with {$conflictCode}.";
+                        break;
+                    }
+                }
+            }
+
+            // 6. Credit limit
+            $attemptedCredits = $currentEnrolledCredits + ($section->course->credit_hours ?? 0);
+            if ($attemptedCredits > $maxCredits) {
+                $errors[] = "Credit limit exceeded. You can register for up to {$maxCredits} credit hours, but you are attempting to register for {$attemptedCredits} credit hours.";
+            }
 
             return [
                 'teacher_course_id' => $section->id,
@@ -70,13 +178,24 @@ class CourseRegistrationController extends Controller
                 ] : null,
                 'schedule' => $section->schedule,
                 'session_type' => $section->session_type,
+                'room' => $section->room,
+                'day' => $section->day,
                 'section' => $section->section,
                 'capacity' => $section->capacity,
-                'enrolled_count' => $section->enrolledCount(),
-                'can_register' => $eligibility['canRegister'],
-                'validation_errors' => $eligibility['errors'],
+                'enrolled_count' => $enrolledCount,
+                'can_register' => empty($errors),
+                'validation_errors' => $errors,
             ];
-        });
+        })->filter()->values();
+
+        // Deduplicate: keep only one section per course (prefer registerable, then most seats)
+        $availableSections = $availableSections->groupBy(fn($s) => $s['course']['id'])
+            ->map(function ($group) {
+                // Prefer the section that can_register, then the one with more available seats
+                return $group->sortByDesc(function ($s) {
+                    return ($s['can_register'] ? 10000 : 0) + ($s['capacity'] - $s['enrolled_count']);
+                })->first();
+            })->values();
 
         // Optionally filter only eligible sections
         $onlyEligible = $request->boolean('only_eligible', false);
@@ -158,6 +277,15 @@ class CourseRegistrationController extends Controller
                 'error' => 'capacity_exceeded',
                 'message' => $e->getMessage(),
             ], 409);
+
+        } catch (CreditLimitExceededException $e) {
+            return response()->json([
+                'success' => false,
+                'error' => 'credit_limit_exceeded',
+                'message' => $e->getMessage(),
+                'max_credits' => $e->getMaxCredits(),
+                'attempted_credits' => $e->getAttemptedCredits(),
+            ], 422);
         }
     }
 

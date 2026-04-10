@@ -17,7 +17,9 @@ class StudentController extends Controller
 
         // Filter by program
         if ($request->has('program')) {
-            $query->where('program', $request->program);
+            $query->whereHas('program', function ($q) use ($request) {
+                $q->where('name', $request->program);
+            });
         }
 
         // Filter by level
@@ -33,7 +35,11 @@ class StudentController extends Controller
             });
         }
 
-        $students = $query->paginate($request->get('per_page', 15));
+        if ($request->get('per_page') === 'all') {
+            $students = $query->get();
+        } else {
+            $students = $query->paginate($request->get('per_page', 15));
+        }
 
         return response()->json([
             'success' => true,
@@ -52,6 +58,12 @@ class StudentController extends Controller
             'program' => 'required|string|max:255',
             'level' => 'required|integer|min:1|max:6',
         ]);
+
+        if (isset($validated['program'])) {
+            $program = \App\Models\Program::firstOrCreate(['name' => $validated['program']]);
+            $validated['program_id'] = $program->id;
+            unset($validated['program']);
+        }
 
         $student = Student::create($validated);
         $student->load('user');
@@ -86,6 +98,12 @@ class StudentController extends Controller
             'program' => 'sometimes|string|max:255',
             'level' => 'sometimes|integer|min:1|max:6',
         ]);
+
+        if (isset($validated['program'])) {
+            $program = \App\Models\Program::firstOrCreate(['name' => $validated['program']]);
+            $validated['program_id'] = $program->id;
+            unset($validated['program']);
+        }
 
         $student->update($validated);
 

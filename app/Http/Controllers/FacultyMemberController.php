@@ -33,7 +33,11 @@ class FacultyMemberController extends Controller
             });
         }
 
-        $facultyMembers = $query->paginate($request->get('per_page', 15));
+        if ($request->get('per_page') === 'all') {
+            $facultyMembers = $query->get();
+        } else {
+            $facultyMembers = $query->paginate($request->get('per_page', 15));
+        }
 
         return response()->json([
             'success' => true,

@@ -16,6 +16,20 @@ class StudentCourseController extends Controller
     {
         $query = StudentCourse::with(['student.user', 'teacherCourse.course', 'teacherCourse.teacher.user', 'teacherCourse.semester']);
 
+        /** @var \App\Models\User $user */
+        $user = auth()->user();
+
+        // Enforce faculty-only data isolation: only show enrollments for sections they teach
+        if ($user && $user->hasRole('faculty_member')) {
+            $user->load('facultyMember');
+            if ($user->facultyMember) {
+                $facultyId = $user->facultyMember->id;
+                $query->whereHas('teacherCourse', function ($q) use ($facultyId) {
+                    $q->where('teacher_id', $facultyId);
+                });
+            }
+        }
+
         // Filter by student
         if ($request->has('student_id')) {
             $query->where('student_id', $request->student_id);
@@ -38,7 +52,11 @@ class StudentCourseController extends Controller
             });
         }
 
-        $studentCourses = $query->paginate($request->get('per_page', 15));
+        if ($request->get('per_page') === 'all') {
+            $studentCourses = $query->get();
+        } else {
+            $studentCourses = $query->paginate($request->get('per_page', 15));
+        }
 
         return response()->json([
             'success' => true,

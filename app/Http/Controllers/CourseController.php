@@ -24,7 +24,7 @@ class CourseController extends Controller
     {
         $courses = $this->courseService->list(
             filters: $request->only(['search', 'credit_hours']),
-            perPage: $request->integer('per_page', 15)
+            perPage: $request->get('per_page', 15)
         );
 
         return CourseResource::collection($courses);
@@ -71,8 +71,6 @@ class CourseController extends Controller
      */
     public function destroy(Course $course): JsonResponse
     {
-        $this->authorize('delete', $course);
-        
         $this->courseService->delete($course);
 
         return response()->json([

@@ -1,0 +1,6 @@
+Returned 5 sections
+MIS 422: Credit limit exceeded. You can register for up to 12 credit hours, but you are attempting to register for 15 credit hours.
+MIS 422: Schedule conflict with an enrolled course. + Credit limit exceeded. You can register for up to 12 credit hours, but you are attempting to register for 15 credit hours.
+POL 203: Credit limit exceeded. You can register for up to 12 credit hours, but you are attempting to register for 15 credit hours.
+POL 203: Credit limit exceeded. You can register for up to 12 credit hours, but you are attempting to register for 15 credit hours.
+COS 305: Schedule conflict with an enrolled course. + Credit limit exceeded. You can register for up to 12 credit hours, but you are attempting to register for 15 credit hours.

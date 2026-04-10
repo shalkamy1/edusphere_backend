@@ -14,7 +14,7 @@ class CourseMaterialController extends Controller
      */
     public function index(Request $request): JsonResponse
     {
-        $query = CourseMaterial::with('course');
+        $query = CourseMaterial::with(['course', 'media']);
 
         // Filter by course
         if ($request->has('course_id')) {
@@ -26,7 +26,11 @@ class CourseMaterialController extends Controller
             $query->where('material_name', 'like', "%{$request->search}%");
         }
 
-        $materials = $query->paginate($request->get('per_page', 15));
+        if ($request->get('per_page') === 'all') {
+            $materials = $query->get();
+        } else {
+            $materials = $query->paginate($request->get('per_page', 15));
+        }
 
         return response()->json([
             'success' => true,
@@ -39,13 +43,22 @@ class CourseMaterialController extends Controller
      */
     public function store(Request $request): JsonResponse
     {
-        $validated = $request->validate([
+        $request->validate([
             'course_id' => 'required|exists:courses,id',
             'material_name' => 'required|string|max:255',
+            'file' => 'required|file|max:51200',
         ]);
 
-        $material = CourseMaterial::create($validated);
-        $material->load('course');
+        $material = CourseMaterial::create([
+            'course_id' => $request->input('course_id'),
+            'material_name' => $request->input('material_name'),
+        ]);
+        
+        if ($request->hasFile('file')) {
+            $material->addMediaFromRequest('file')->toMediaCollection('materials');
+        }
+
+        $material->load(['course', 'media']);
 
         return response()->json([
             'success' => true,
@@ -59,7 +72,7 @@ class CourseMaterialController extends Controller
      */
     public function show(CourseMaterial $courseMaterial): JsonResponse
     {
-        $courseMaterial->load('course');
+        $courseMaterial->load(['course', 'media']);
 
         return response()->json([
             'success' => true,
@@ -72,12 +85,21 @@ class CourseMaterialController extends Controller
      */
     public function update(Request $request, CourseMaterial $courseMaterial): JsonResponse
     {
-        $validated = $request->validate([
+        $request->validate([
             'course_id' => 'sometimes|exists:courses,id',
             'material_name' => 'sometimes|string|max:255',
+            'file' => 'sometimes|file|max:51200',
         ]);
 
-        $courseMaterial->update($validated);
+        $courseMaterial->update($request->only(['course_id', 'material_name']));
+
+        if ($request->hasFile('file')) {
+            // Clear old media and add new one
+            $courseMaterial->clearMediaCollection('materials');
+            $courseMaterial->addMediaFromRequest('file')->toMediaCollection('materials');
+        }
+
+        $courseMaterial->load(['course', 'media']);
 
         return response()->json([
             'success' => true,

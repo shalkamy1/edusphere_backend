@@ -15,6 +15,17 @@ class TeacherCourseController extends Controller
     {
         $query = TeacherCourse::with(['teacher.user', 'course', 'semester']);
 
+        /** @var \App\Models\User $user */
+        $user = auth()->user();
+
+        // Enforce faculty-only data isolation
+        if ($user && $user->hasRole('faculty_member')) {
+            $user->load('facultyMember');
+            if ($user->facultyMember) {
+                 $query->where('teacher_id', $user->facultyMember->id);
+            }
+        }
+
         // Filter by semester
         if ($request->has('semester_id')) {
             $query->where('semester_id', $request->semester_id);
@@ -30,12 +41,23 @@ class TeacherCourseController extends Controller
             $query->where('course_id', $request->course_id);
         }
 
+        // Filter by course level
+        if ($request->has('level')) {
+            $query->whereHas('course', function ($q) use ($request) {
+                $q->where('level', $request->level);
+            });
+        }
+
         // Filter by session type
         if ($request->has('session_type')) {
             $query->where('session_type', $request->session_type);
         }
 
-        $teacherCourses = $query->paginate($request->get('per_page', 15));
+        if ($request->get('per_page') === 'all') {
+            $teacherCourses = $query->get();
+        } else {
+            $teacherCourses = $query->paginate($request->get('per_page', 15));
+        }
 
         return response()->json([
             'success' => true,
@@ -57,7 +79,8 @@ class TeacherCourseController extends Controller
             'capacity' => 'required|integer|min:1',
             'duration' => 'required|integer|min:30|max:360',
             'session_type' => 'required|string|in:lecture,lab,tutorial,seminar',
-            'section' => 'nullable|string|max:10',
+            'room' => 'nullable|string|max:10',
+            'section' => 'nullable|string|max:50',
         ]);
 
         $teacherCourse = TeacherCourse::create($validated);
@@ -75,7 +98,7 @@ class TeacherCourseController extends Controller
      */
     public function show(TeacherCourse $teacherCourse): JsonResponse
     {
-        $teacherCourse->load(['teacher.user', 'course', 'semester', 'studentCourses.student.user']);
+        $teacherCourse->load(['teacher.user', 'course', 'semester', 'gradeComponents', 'studentCourses.student.user', 'studentCourses.grades']);
 
         return response()->json([
             'success' => true,
@@ -89,12 +112,16 @@ class TeacherCourseController extends Controller
     public function update(Request $request, TeacherCourse $teacherCourse): JsonResponse
     {
         $validated = $request->validate([
+            'semester_id' => 'sometimes|exists:semesters,id',
+            'teacher_id' => 'sometimes|exists:faculty_members,id',
+            'course_id' => 'sometimes|exists:courses,id',
             'schedule' => 'sometimes|nullable|date_format:H:i',
             'day' => 'sometimes|nullable|string|in:Saturday,Sunday,Monday,Tuesday,Wednesday,Thursday',
             'capacity' => 'sometimes|integer|min:1',
             'duration' => 'sometimes|integer|min:30|max:360',
             'session_type' => 'sometimes|string|in:lecture,lab,tutorial,seminar',
-            'section' => 'sometimes|nullable|string|max:10',
+            'room' => 'sometimes|nullable|string|max:10',
+            'section' => 'sometimes|nullable|string|max:50',
         ]);
 
         $teacherCourse->update($validated);

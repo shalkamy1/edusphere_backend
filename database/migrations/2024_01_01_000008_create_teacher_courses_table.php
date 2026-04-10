@@ -17,7 +17,7 @@ return new class extends Migration
             $table->integer('capacity')->default(30);
             $table->integer('duration')->default(120); // session duration in minutes, set by admin
             $table->enum('session_type', ['lecture', 'lab', 'tutorial', 'seminar']);
-            $table->string('section')->nullable();
+            $table->string('room')->nullable();
             $table->timestamps();
 
             // A teacher can only teach the same course+session_type once per semester

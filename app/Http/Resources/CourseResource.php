@@ -18,6 +18,15 @@ class CourseResource extends JsonResource
             'title' => $this->title,
             'description' => $this->description,
             'credit_hours' => $this->credit_hours,
+            'has_lab' => $this->has_lab,
+            'exam_duration_override' => $this->exam_duration_override,
+            'programs' => $this->whenLoaded('programs', function () {
+                return $this->programs->map(fn($p) => [
+                    'id' => $p->id,
+                    'program' => $p->program,
+                    'level' => $p->level,
+                ]);
+            }),
             'prerequisites' => $this->whenLoaded('prerequisites', function () {
                 return $this->prerequisites->map(fn($prereq) => [
                     'id' => $prereq->id,

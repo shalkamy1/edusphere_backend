@@ -28,7 +28,11 @@ class StudentAffairController extends Controller
             });
         }
 
-        $studentAffairs = $query->paginate($request->get('per_page', 15));
+        if ($request->get('per_page') === 'all') {
+            $studentAffairs = $query->get();
+        } else {
+            $studentAffairs = $query->paginate($request->get('per_page', 15));
+        }
 
         return response()->json([
             'success' => true,

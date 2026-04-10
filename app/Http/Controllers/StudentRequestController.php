@@ -35,7 +35,11 @@ class StudentRequestController extends Controller
             $query->where('request_type', $request->request_type);
         }
 
-        $studentRequests = $query->paginate($request->get('per_page', 15));
+        if ($request->get('per_page') === 'all') {
+            $studentRequests = $query->get();
+        } else {
+            $studentRequests = $query->paginate($request->get('per_page', 15));
+        }
 
         return response()->json([
             'success' => true,

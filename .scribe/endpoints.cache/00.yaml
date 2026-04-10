@@ -159,88 +159,6 @@ endpoints:
   -
     custom: []
     httpMethods:
-      - GET
-    uri: api/v1/user
-    metadata:
-      custom: []
-      groupName: Endpoints
-      groupDescription: ''
-      subgroup: ''
-      subgroupDescription: ''
-      title: ''
-      description: ''
-      authenticated: false
-      deprecated: false
-    headers:
-      Content-Type: application/json
-      Accept: application/json
-    urlParameters: []
-    cleanUrlParameters: []
-    queryParameters: []
-    cleanQueryParameters: []
-    bodyParameters: []
-    cleanBodyParameters: []
-    fileParameters: []
-    responses:
-      -
-        custom: []
-        status: 401
-        content: '{"message":"Unauthenticated. Please provide a valid token."}'
-        headers:
-          cache-control: 'no-cache, private'
-          content-type: application/json
-          access-control-allow-origin: 'http://localhost:3000'
-          access-control-allow-credentials: 'true'
-        description: null
-    responseFields: []
-    auth: []
-    controller: null
-    method: null
-    route: null
-  -
-    custom: []
-    httpMethods:
-      - GET
-    uri: api/v1/users
-    metadata:
-      custom: []
-      groupName: Endpoints
-      groupDescription: ''
-      subgroup: ''
-      subgroupDescription: ''
-      title: 'Display a listing of users.'
-      description: ''
-      authenticated: false
-      deprecated: false
-    headers:
-      Content-Type: application/json
-      Accept: application/json
-    urlParameters: []
-    cleanUrlParameters: []
-    queryParameters: []
-    cleanQueryParameters: []
-    bodyParameters: []
-    cleanBodyParameters: []
-    fileParameters: []
-    responses:
-      -
-        custom: []
-        status: 401
-        content: '{"message":"Unauthenticated. Please provide a valid token."}'
-        headers:
-          cache-control: 'no-cache, private'
-          content-type: application/json
-          access-control-allow-origin: 'http://localhost:3000'
-          access-control-allow-credentials: 'true'
-        description: null
-    responseFields: []
-    auth: []
-    controller: null
-    method: null
-    route: null
-  -
-    custom: []
-    httpMethods:
       - POST
     uri: api/v1/users
     metadata:
@@ -299,7 +217,7 @@ endpoints:
         name: role
         description: ''
         required: true
-        example: student_affair
+        example: admin
         type: string
         enumValues:
           - student
@@ -313,62 +231,9 @@ endpoints:
       name: b
       email: zbailey@example.net
       password: '-0pBNvYgxw'
-      role: student_affair
+      role: admin
     fileParameters: []
     responses: []
-    responseFields: []
-    auth: []
-    controller: null
-    method: null
-    route: null
-  -
-    custom: []
-    httpMethods:
-      - GET
-    uri: 'api/v1/users/{id}'
-    metadata:
-      custom: []
-      groupName: Endpoints
-      groupDescription: ''
-      subgroup: ''
-      subgroupDescription: ''
-      title: 'Display the specified user.'
-      description: ''
-      authenticated: false
-      deprecated: false
-    headers:
-      Content-Type: application/json
-      Accept: application/json
-    urlParameters:
-      id:
-        custom: []
-        name: id
-        description: 'The ID of the user.'
-        required: true
-        example: 1
-        type: integer
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: false
-        deprecated: false
-    cleanUrlParameters:
-      id: 1
-    queryParameters: []
-    cleanQueryParameters: []
-    bodyParameters: []
-    cleanBodyParameters: []
-    fileParameters: []
-    responses:
-      -
-        custom: []
-        status: 401
-        content: '{"message":"Unauthenticated. Please provide a valid token."}'
-        headers:
-          cache-control: 'no-cache, private'
-          content-type: application/json
-          access-control-allow-origin: 'http://localhost:3000'
-          access-control-allow-credentials: 'true'
-        description: null
     responseFields: []
     auth: []
     controller: null
@@ -399,14 +264,14 @@ endpoints:
         name: id
         description: 'The ID of the user.'
         required: true
-        example: 1
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      id: 1
+      id: 16
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
@@ -448,7 +313,7 @@ endpoints:
         name: role
         description: ''
         required: false
-        example: student
+        example: faculty
         type: string
         enumValues:
           - student
@@ -462,7 +327,7 @@ endpoints:
       name: b
       email: zbailey@example.net
       password: '-0pBNvYgxw'
-      role: student
+      role: faculty
     fileParameters: []
     responses: []
     responseFields: []
@@ -494,14 +359,14 @@ endpoints:
         name: id
         description: 'The ID of the user.'
         required: true
-        example: 1
+        example: 16
         type: integer
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
     cleanUrlParameters:
-      id: 1
+      id: 16
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters: []
@@ -900,7 +765,7 @@ endpoints:
         name: employment_type
         description: ''
         required: true
-        example: full_time
+        example: part_time
         type: string
         enumValues:
           - full_time
@@ -912,7 +777,7 @@ endpoints:
     cleanBodyParameters:
       user_id: architecto
       department: 'n'
-      employment_type: full_time
+      employment_type: part_time
     fileParameters: []
     responses: []
     responseFields: []
@@ -2015,7 +1880,7 @@ endpoints:
         name: status
         description: ''
         required: true
-        example: completed
+        example: dropped
         type: string
         enumValues:
           - enrolled
@@ -2063,7 +1928,7 @@ endpoints:
         name: registered_at
         description: 'Must be a valid date.'
         required: false
-        example: '2026-02-26T11:55:41'
+        example: '2026-03-05T22:55:36'
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -2072,11 +1937,11 @@ endpoints:
     cleanBodyParameters:
       student_id: architecto
       teacher_course_id: architecto
-      status: completed
+      status: dropped
       total_score: 22
       letter_grade: g
       grade_points: 2
-      registered_at: '2026-02-26T11:55:41'
+      registered_at: '2026-03-05T22:55:36'
     fileParameters: []
     responses: []
     responseFields: []
@@ -2178,7 +2043,7 @@ endpoints:
         name: status
         description: ''
         required: false
-        example: dropped
+        example: completed
         type: string
         enumValues:
           - enrolled
@@ -2222,7 +2087,7 @@ endpoints:
         nullable: true
         deprecated: false
     cleanBodyParameters:
-      status: dropped
+      status: completed
       total_score: 1
       letter_grade: 'n'
       grade_points: 3
@@ -2637,7 +2502,7 @@ endpoints:
         name: status
         description: ''
         required: false
-        example: rejected
+        example: in_progress
         type: string
         enumValues:
           - pending
@@ -2662,7 +2527,7 @@ endpoints:
       student_id: architecto
       request_type: 'n'
       details: architecto
-      status: rejected
+      status: in_progress
       comment: architecto
     fileParameters: []
     responses: []
@@ -2798,7 +2663,7 @@ endpoints:
         name: status
         description: ''
         required: false
-        example: in_progress
+        example: approved
         type: string
         enumValues:
           - pending
@@ -2822,7 +2687,7 @@ endpoints:
     cleanBodyParameters:
       request_type: b
       details: architecto
-      status: in_progress
+      status: approved
       comment: architecto
     fileParameters: []
     responses: []
@@ -2976,9 +2841,26 @@ endpoints:
         name: schedule
         description: 'Must be a valid date in the format <code>H:i</code>.'
         required: false
-        example: '11:55'
+        example: '22:55'
         type: string
         enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      day:
+        custom: []
+        name: day
+        description: ''
+        required: false
+        example: Sunday
+        type: string
+        enumValues:
+          - Saturday
+          - Sunday
+          - Monday
+          - Tuesday
+          - Wednesday
+          - Thursday
         exampleWasSpecified: false
         nullable: true
         deprecated: false
@@ -2993,12 +2875,23 @@ endpoints:
         exampleWasSpecified: false
         nullable: false
         deprecated: false
+      duration:
+        custom: []
+        name: duration
+        description: 'Must be at least 30. Must not be greater than 360.'
+        required: true
+        example: 7
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
       session_type:
         custom: []
         name: session_type
         description: ''
         required: true
-        example: lecture
+        example: seminar
         type: string
         enumValues:
           - lecture
@@ -3013,7 +2906,7 @@ endpoints:
         name: section
         description: 'Must not be greater than 10 characters.'
         required: false
-        example: gzmiyv
+        example: zmiyvd
         type: string
         enumValues: []
         exampleWasSpecified: false
@@ -3023,10 +2916,12 @@ endpoints:
       semester_id: architecto
       teacher_id: architecto
       course_id: architecto
-      schedule: '11:55'
+      schedule: '22:55'
+      day: Sunday
       capacity: 22
-      session_type: lecture
-      section: gzmiyv
+      duration: 7
+      session_type: seminar
+      section: zmiyvd
     fileParameters: []
     responses: []
     responseFields: []
@@ -3128,9 +3023,26 @@ endpoints:
         name: schedule
         description: 'Must be a valid date in the format <code>H:i</code>.'
         required: false
-        example: '11:55'
+        example: '22:55'
         type: string
         enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      day:
+        custom: []
+        name: day
+        description: ''
+        required: false
+        example: Thursday
+        type: string
+        enumValues:
+          - Saturday
+          - Sunday
+          - Monday
+          - Tuesday
+          - Wednesday
+          - Thursday
         exampleWasSpecified: false
         nullable: true
         deprecated: false
@@ -3145,12 +3057,23 @@ endpoints:
         exampleWasSpecified: false
         nullable: false
         deprecated: false
+      duration:
+        custom: []
+        name: duration
+        description: 'Must be at least 30. Must not be greater than 360.'
+        required: false
+        example: 22
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
       session_type:
         custom: []
         name: session_type
         description: ''
         required: false
-        example: seminar
+        example: tutorial
         type: string
         enumValues:
           - lecture
@@ -3165,17 +3088,19 @@ endpoints:
         name: section
         description: 'Must not be greater than 10 characters.'
         required: false
-        example: ngzmiy
+        example: gzmiyv
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: true
         deprecated: false
     cleanBodyParameters:
-      schedule: '11:55'
+      schedule: '22:55'
+      day: Thursday
       capacity: 16
-      session_type: seminar
-      section: ngzmiy
+      duration: 22
+      session_type: tutorial
+      section: gzmiyv
     fileParameters: []
     responses: []
     responseFields: []
@@ -3546,7 +3471,7 @@ endpoints:
         name: type
         description: ''
         required: false
-        example: participation
+        example: other
         type: string
         enumValues:
           - final_exam
@@ -3586,7 +3511,7 @@ endpoints:
         name: is_active
         description: ''
         required: false
-        example: false
+        example: true
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -3594,10 +3519,10 @@ endpoints:
         deprecated: false
     cleanBodyParameters:
       name: b
-      type: participation
+      type: other
       max_score: 39
       weight_percentage: 7
-      is_active: false
+      is_active: true
     fileParameters: []
     responses: []
     responseFields: []
