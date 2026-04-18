@@ -33,7 +33,7 @@ class UpdateCourseRequest extends FormRequest
             'description' => 'nullable|string',
             'credit_hours' => 'sometimes|integer|min:1|max:6',
             'programs' => 'sometimes|nullable|array',
-            'programs.*.program' => 'nullable|string|max:50',
+            'programs.*.program_id' => 'nullable|integer|exists:programs,id',
             'programs.*.level' => 'required|integer|min:1',
             'prerequisites' => 'nullable|array',
             'prerequisites.*' => 'exists:courses,id',

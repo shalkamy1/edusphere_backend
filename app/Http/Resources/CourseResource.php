@@ -22,9 +22,10 @@ class CourseResource extends JsonResource
             'exam_duration_override' => $this->exam_duration_override,
             'programs' => $this->whenLoaded('programs', function () {
                 return $this->programs->map(fn($p) => [
-                    'id' => $p->id,
-                    'program' => $p->program,
-                    'level' => $p->level,
+                    'id'           => $p->id,
+                    'program_id'   => $p->program_id,
+                    'program_name' => $p->relationLoaded('program') && $p->program ? $p->program->name : null,
+                    'level'        => $p->level,
                 ]);
             }),
             'prerequisites' => $this->whenLoaded('prerequisites', function () {

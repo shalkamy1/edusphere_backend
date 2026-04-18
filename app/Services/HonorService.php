@@ -32,14 +32,6 @@ class HonorService
         $student = Student::findOrFail($studentId);
         $reasons = [];
 
-        // If already marked ineligible, return immediately
-        if (!$student->is_honor_eligible) {
-            return [
-                'eligible' => false,
-                'reasons'  => ['Student was previously marked as not eligible for honors.'],
-            ];
-        }
-
         // Rule 1: Check for any failed courses
         $failedCount = StudentCourse::where('student_id', $studentId)
             ->where('status', 'failed')
@@ -49,21 +41,11 @@ class HonorService
             $reasons[] = "Student has failed {$failedCount} course(s).";
         }
 
-        // Rule 2: Check GPA > 3.0 in every semester
-        $semesterIds = StudentCourse::where('student_id', $studentId)
-            ->whereIn('status', ['completed', 'failed'])
-            ->whereNotNull('grade_points')
-            ->join('teacher_courses', 'student_courses.teacher_course_id', '=', 'teacher_courses.id')
-            ->select('teacher_courses.semester_id')
-            ->distinct()
-            ->pluck('semester_id');
+        // Rule 2: Check CGPA > 3.0
+        $cgpaData = $this->gpaService->calculateCgpa($studentId);
 
-        foreach ($semesterIds as $semesterId) {
-            $gpaData = $this->gpaService->calculateSemesterGpa($studentId, $semesterId);
-
-            if ($gpaData['gpa'] <= 3.0 && $gpaData['total_credits'] > 0) {
-                $reasons[] = "Semester ID {$semesterId}: GPA is {$gpaData['gpa']} (must be above 3.0).";
-            }
+        if ($cgpaData['cgpa'] <= 3.0 && $cgpaData['total_credits'] > 0) {
+            $reasons[] = "CGPA is {$cgpaData['cgpa']} (must be above 3.0).";
         }
 
         return [
@@ -84,18 +66,11 @@ class HonorService
     {
         $student = Student::findOrFail($studentId);
 
-        // Once ineligible, never eligible again
-        if (!$student->is_honor_eligible) {
-            return false;
-        }
-
         $result = $this->isEligibleForHonor($studentId);
 
-        if (!$result['eligible']) {
-            $student->update(['is_honor_eligible' => false]);
-            return false;
-        }
+        // Update the honor eligibility status based on the current calculation
+        $student->update(['is_honor_eligible' => $result['eligible']]);
 
-        return true;
+        return $result['eligible'];
     }
 }

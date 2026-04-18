@@ -15,6 +15,8 @@ use App\Http\Controllers\TeacherCourseController;
 use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\Auth\PasswordResetLinkController;
+use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\RolePermissionController;
@@ -24,6 +26,9 @@ use App\Http\Controllers\GradeComponentController;
 use App\Http\Controllers\GradeController;
 use App\Http\Controllers\AcademicAdvisorController;
 use App\Http\Controllers\SemesterController;
+use App\Http\Controllers\ProgramController;
+use App\Http\Controllers\ReportController;
+use App\Http\Controllers\ProfileController;
 
 /*
 |--------------------------------------------------------------------------
@@ -35,6 +40,14 @@ Route::post('/register', [RegisteredUserController::class, 'store']);
 Route::post('/login', [AuthenticatedSessionController::class, 'store']);
 Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
     ->middleware('auth:sanctum');
+
+// Password Reset
+Route::post('/forgot-password', [PasswordResetLinkController::class, 'store'])
+    ->middleware('guest')
+    ->name('password.email');
+Route::post('/reset-password', [NewPasswordController::class, 'store'])
+    ->middleware('guest')
+    ->name('password.store');
 
 /*
 |--------------------------------------------------------------------------
@@ -76,6 +89,13 @@ Route::prefix('v1')->group(function () {
         Route::apiResource('student-requests', StudentRequestController::class);
         Route::apiResource('teacher-courses', TeacherCourseController::class);
         Route::apiResource('semesters', SemesterController::class);
+        Route::apiResource('programs', ProgramController::class);
+
+        // ── Student Profile (authenticated user) ─────────────────────────
+        Route::get('profile', [ProfileController::class, 'show']);
+        Route::patch('profile', [ProfileController::class, 'update']);
+        Route::post('profile/change-password', [ProfileController::class, 'changePassword']);
+        // Note: profile picture upload is admin-only via /admin/users/{user}/profile-picture
 
         // Available courses for a specific student (prerequisite + schedule check)
         Route::get('students/{student}/available-courses', [CourseRegistrationController::class, 'availableCoursesForStudent']);
@@ -128,6 +148,10 @@ Route::prefix('v1')->group(function () {
 
         // Academic Advisor AI
         Route::post('advisor/recommend/{student}', [AcademicAdvisorController::class, 'advise']);
+
+        // Reports
+        Route::get('reports/enrollment-trends', [ReportController::class, 'enrollmentTrends']);
+        Route::get('reports/academic-performance', [ReportController::class, 'academicPerformance']);
     });
 
     /*
@@ -178,5 +202,8 @@ Route::prefix('v1')->group(function () {
             Route::get('users/{user}/roles', [UserRoleController::class, 'show']);
             Route::post('users/{user}/roles', [UserRoleController::class, 'assign']);
             Route::delete('users/{user}/roles/{role}', [UserRoleController::class, 'revoke']);
+
+            // Admin uploading picture for a user
+            Route::post('users/{user}/profile-picture', [UserController::class, 'uploadProfilePictureForUser']);
         });
 });

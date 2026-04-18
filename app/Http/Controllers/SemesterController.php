@@ -54,16 +54,30 @@ class SemesterController extends Controller
      */
     public function store(Request $request): JsonResponse
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'type' => 'required|in:fall,spring,summer',
-            'academic_year' => 'required|string|max:20',
-            'start_date' => 'required|date',
-            'end_date' => 'required|date|after:start_date',
-            'registration_start_date' => 'nullable|date',
-            'registration_end_date' => 'nullable|date|after:registration_start_date',
-            'is_active' => 'boolean',
-        ]);
+        try {
+            $validated = $request->validate([
+                'name' => 'required|string|max:255',
+                'type' => 'required|in:fall,spring,summer',
+                'academic_year' => [
+                    'required',
+                    'string',
+                    'max:20',
+                    \Illuminate\Validation\Rule::unique('semesters')->where(function ($query) use ($request) {
+                        return $query->where('type', $request->type);
+                    })
+                ],
+                'start_date' => 'required|date',
+                'end_date' => 'required|date|after:start_date',
+                'registration_start_date' => 'nullable|date',
+                'registration_end_date' => 'nullable|date|after:registration_start_date',
+                'is_active' => 'nullable|boolean',
+            ]);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            \Illuminate\Support\Facades\Log::error('Semester Validation Failed', ['req' => $request->all(), 'errors' => $e->errors()]);
+            throw $e;
+        }
+
+        $validated['is_active'] = $request->boolean('is_active');
 
         $semester = Semester::create($validated);
 
@@ -93,15 +107,27 @@ class SemesterController extends Controller
     public function update(Request $request, Semester $semester): JsonResponse
     {
         $validated = $request->validate([
-            'name' => 'sometimes|string|max:255',
-            'type' => 'sometimes|in:fall,spring,summer',
-            'academic_year' => 'sometimes|string|max:20',
+            'name' => 'sometimes|required|string|max:255',
+            'type' => 'sometimes|required|in:fall,spring,summer',
+            'academic_year' => [
+                'sometimes',
+                'required',
+                'string',
+                'max:20',
+                \Illuminate\Validation\Rule::unique('semesters')->where(function ($query) use ($request, $semester) {
+                    return $query->where('type', $request->input('type', $semester->type));
+                })->ignore($semester->id)
+            ],
             'start_date' => 'sometimes|date',
             'end_date' => 'sometimes|date|after:start_date',
             'registration_start_date' => 'nullable|date',
             'registration_end_date' => 'nullable|date|after:registration_start_date',
-            'is_active' => 'boolean',
+            'is_active' => 'nullable|boolean',
         ]);
+
+        if ($request->has('is_active')) {
+            $validated['is_active'] = $request->boolean('is_active');
+        }
 
         $semester->update($validated);
 

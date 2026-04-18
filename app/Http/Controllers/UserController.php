@@ -150,4 +150,44 @@ class UserController extends Controller
             'message' => 'User deleted successfully',
         ]);
     }
+
+    /**
+     * Upload a profile picture for the authenticated user.
+     */
+    public function uploadProfilePicture(Request $request): JsonResponse
+    {
+        $request->validate([
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:5120',
+        ]);
+
+        $user = $request->user();
+        
+        $user->clearMediaCollection('profile_pictures');
+        $media = $user->addMediaFromRequest('image')->toMediaCollection('profile_pictures');
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Profile picture uploaded successfully',
+            'url' => $media->getUrl(),
+        ]);
+    }
+
+    /**
+     * Upload a profile picture for a specific user (Admin functionality).
+     */
+    public function uploadProfilePictureForUser(Request $request, User $user): JsonResponse
+    {
+        $request->validate([
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:5120',
+        ]);
+
+        $user->clearMediaCollection('profile_pictures');
+        $media = $user->addMediaFromRequest('image')->toMediaCollection('profile_pictures');
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Profile picture uploaded successfully for user',
+            'url' => $media->getUrl(),
+        ]);
+    }
 }

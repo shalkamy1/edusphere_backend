@@ -13,7 +13,7 @@ class StudentController extends Controller
      */
     public function index(Request $request): JsonResponse
     {
-        $query = Student::with('user');
+        $query = Student::with(['user', 'program']);
 
         // Filter by program
         if ($request->has('program')) {
@@ -53,12 +53,14 @@ class StudentController extends Controller
     public function store(Request $request): JsonResponse
     {
         $validated = $request->validate([
-            'user_id' => 'required|exists:users,id|unique:students,user_id',
+            'user_id'      => 'required|exists:users,id|unique:students,user_id',
             'credit_hours' => 'required|integer|min:0',
-            'program' => 'required|string|max:255',
-            'level' => 'required|integer|min:1|max:6',
+            'program_id'   => 'required_without:program|integer|exists:programs,id',
+            'program'      => 'required_without:program_id|string|max:255',
+            'level'        => 'required|integer|min:1|max:6',
         ]);
 
+        // Legacy: if program name string is sent, resolve to program_id
         if (isset($validated['program'])) {
             $program = \App\Models\Program::firstOrCreate(['name' => $validated['program']]);
             $validated['program_id'] = $program->id;
@@ -66,12 +68,12 @@ class StudentController extends Controller
         }
 
         $student = Student::create($validated);
-        $student->load('user');
+        $student->load(['user', 'program']);
 
         return response()->json([
             'success' => true,
             'message' => 'Student created successfully',
-            'data' => $student,
+            'data'    => $student,
         ], 201);
     }
 
@@ -95,10 +97,12 @@ class StudentController extends Controller
     {
         $validated = $request->validate([
             'credit_hours' => 'sometimes|integer|min:0',
-            'program' => 'sometimes|string|max:255',
-            'level' => 'sometimes|integer|min:1|max:6',
+            'program_id'   => 'sometimes|integer|exists:programs,id',
+            'program'      => 'sometimes|string|max:255',
+            'level'        => 'sometimes|integer|min:1|max:6',
         ]);
 
+        // Legacy: if program name string is sent, resolve to program_id
         if (isset($validated['program'])) {
             $program = \App\Models\Program::firstOrCreate(['name' => $validated['program']]);
             $validated['program_id'] = $program->id;
@@ -106,11 +110,12 @@ class StudentController extends Controller
         }
 
         $student->update($validated);
+        $student->load('program');
 
         return response()->json([
             'success' => true,
             'message' => 'Student updated successfully',
-            'data' => $student,
+            'data'    => $student,
         ]);
     }
 

@@ -30,10 +30,10 @@ class CourseService
         }
 
         if ($perPage === 'all') {
-            return $query->with(['prerequisites', 'materials', 'programs'])->get();
+            return $query->with(['prerequisites', 'materials', 'programs', 'programs.program'])->get();
         }
 
-        return $query->with(['prerequisites', 'materials', 'programs'])->paginate((int) $perPage);
+        return $query->with(['prerequisites', 'materials', 'programs', 'programs.program'])->paginate((int) $perPage);
     }
 
     /**
@@ -57,7 +57,7 @@ class CourseService
                 $course->programs()->createMany($data['programs']);
             }
 
-            $course->load(['prerequisites', 'programs']);
+            $course->load(['prerequisites', 'programs', 'programs.program']);
 
             return $course;
         });
@@ -85,7 +85,7 @@ class CourseService
                 $course->programs()->createMany($data['programs']);
             }
 
-            $course->load(['prerequisites', 'programs']);
+            $course->load(['prerequisites', 'programs', 'programs.program']);
 
             return $course;
         });
@@ -104,6 +104,6 @@ class CourseService
      */
     public function find(Course $course): Course
     {
-        return $course->load(['prerequisites', 'requiredFor', 'materials', 'teachers', 'teacherCourses.semester', 'programs']);
+        return $course->load(['prerequisites', 'requiredFor', 'materials', 'teachers', 'teacherCourses.semester', 'programs', 'programs.program']);
     }
 }

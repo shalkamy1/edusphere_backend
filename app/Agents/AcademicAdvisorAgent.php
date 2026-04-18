@@ -12,9 +12,8 @@ use Laravel\Ai\Contracts\Conversational;
 use Laravel\Ai\Contracts\HasTools;
 use Laravel\Ai\Promptable;
 
-#[Provider('bytez')]
-#[Model('meta-llama/Meta-Llama-3-8B-Instruct')]
-#[Timeout(300)]
+#[Provider('gemini')]
+
 class AcademicAdvisorAgent implements Agent, Conversational, HasTools
 {
     use Promptable;

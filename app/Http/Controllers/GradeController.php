@@ -298,7 +298,7 @@ class GradeController extends Controller
             }
 
             // Apply Honor if eligible (Dean's list equivalent or higher rules)
-            if ($honorStatus['is_eligible']) {
+            if ($honorStatus['eligible'] ?? false) {
                  $standing = "Dean's List";
             }
 
@@ -311,9 +311,9 @@ class GradeController extends Controller
 
             return [
                 'id' => 'GPA-' . current(explode('-', uniqid())), // Mock-like stable ID or frontend mapping
-                'student' => $student->user->name,
+                'student' => $student->user?->name ?? 'Unknown',
                 'studentId' => 'STU' . str_pad($student->id, 3, '0', STR_PAD_LEFT),
-                'program' => $student->program?->name,
+                'program' => $student->program?->name ?? 'N/A',
                 'cumGPA' => $cgpaData['cgpa'],
                 'termGPA' => $termGpa,
                 'credits' => $student->credit_hours,
