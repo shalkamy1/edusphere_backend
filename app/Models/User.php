@@ -68,4 +68,10 @@ class User extends Authenticatable implements HasMedia
     {
         return $this->hasOne(StudentAffair::class);
     }
+
+    // One-to-Many: User has many Notifications
+    public function notifications()
+    {
+        return $this->hasMany(\App\Models\Notification::class)->orderByDesc('created_at');
+    }
 }

@@ -96,6 +96,24 @@ class StudentCourseController extends Controller
         $studentCourse = StudentCourse::create($validated);
         $studentCourse->load(['student.user', 'teacherCourse.course', 'teacherCourse.teacher.user']);
 
+        // Notify the student that they have been enrolled by an admin
+        if ($studentCourse->student && $studentCourse->student->user) {
+            $courseName = $studentCourse->teacherCourse->course->name ?? 'a new course';
+            $courseCode = $studentCourse->teacherCourse->course->code ?? '';
+            
+            app(\App\Services\NotificationService::class)->send(
+                user: $studentCourse->student->user,
+                type: 'course_enrolled',
+                title: 'Course Enrolled 🎓',
+                body: "You have been successfully enrolled in {$courseCode} - {$courseName}.",
+                data: [
+                    'student_course_id' => $studentCourse->id,
+                    'course_name' => $courseName,
+                    'course_code' => $courseCode,
+                ]
+            );
+        }
+
         return response()->json([
             'success' => true,
             'message' => 'Student enrolled in section successfully.',

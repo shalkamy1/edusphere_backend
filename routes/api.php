@@ -26,9 +26,15 @@ use App\Http\Controllers\GradeComponentController;
 use App\Http\Controllers\GradeController;
 use App\Http\Controllers\AcademicAdvisorController;
 use App\Http\Controllers\SemesterController;
+use Illuminate\Support\Facades\Broadcast;
+
+// Expose Broadcasting Auth for API tokens (Laravel Echo / Flutter)
+Broadcast::routes(['middleware' => ['auth:sanctum']]);
+
 use App\Http\Controllers\ProgramController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\NotificationController;
 
 /*
 |--------------------------------------------------------------------------
@@ -152,6 +158,20 @@ Route::prefix('v1')->group(function () {
         // Reports
         Route::get('reports/enrollment-trends', [ReportController::class, 'enrollmentTrends']);
         Route::get('reports/academic-performance', [ReportController::class, 'academicPerformance']);
+
+        /*
+        |----------------------------------------------------------------------
+        | Notification Routes
+        |----------------------------------------------------------------------
+        | All routes are private — each user sees only their own notifications.
+        | Order matters: static routes ('unread-count', 'read-all') must come
+        | before dynamic routes ('{id}') to avoid route conflicts.
+        */
+        Route::get('notifications', [NotificationController::class, 'index']);
+        Route::get('notifications/unread-count', [NotificationController::class, 'unreadCount']);
+        Route::post('notifications/read-all', [NotificationController::class, 'markAllRead']);
+        Route::post('notifications/{id}/read', [NotificationController::class, 'markRead']);
+        Route::delete('notifications/{id}', [NotificationController::class, 'destroy']);
     });
 
     /*
