@@ -53,7 +53,7 @@ class FacultyMemberController extends Controller
         $validated = $request->validate([
             'user_id' => 'required|exists:users,id|unique:faculty_members,user_id',
             'department' => 'required|string|max:255',
-            'employment_type' => 'required|string|in:full_time,part_time,contract',
+            'employment_type' => 'required|string|in:professor,teacher_assistant',
         ]);
 
         $facultyMember = FacultyMember::create($validated);
@@ -86,7 +86,7 @@ class FacultyMemberController extends Controller
     {
         $validated = $request->validate([
             'department' => 'sometimes|string|max:255',
-            'employment_type' => 'sometimes|string|in:full_time,part_time,contract',
+            'employment_type' => 'sometimes|string|in:professor,teacher_assistant',
         ]);
 
         $facultyMember->update($validated);

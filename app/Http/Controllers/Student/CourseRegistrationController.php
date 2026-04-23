@@ -72,6 +72,11 @@ class CourseRegistrationController extends Controller
             }])
             ->where('semester_id', $activeSemester->id)
             ->whereIn('course_id', $validCourseIds)
+            // Only show sections taught by a Professor in the Add-Drop portal
+            // Note: 'teacher' relationship on TeacherCourse is already FacultyMember
+            ->whereHas('teacher', function ($q) {
+                $q->where('employment_type', 'professor');
+            })
             ->get();
 
         // Pre-fetch: completed course IDs for prerequisite checks (1 query)

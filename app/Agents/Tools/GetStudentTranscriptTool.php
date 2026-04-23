@@ -12,7 +12,7 @@ class GetStudentTranscriptTool implements Tool
     public function __construct(
         protected GpaService $gpaService,
     ) {}
-
+s
     public function description(): string
     {
         return 'Get the full academic transcript for a student, including all semesters, courses taken, grades, credit hours, semester GPA, and cumulative CGPA.';

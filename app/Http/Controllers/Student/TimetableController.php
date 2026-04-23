@@ -30,6 +30,24 @@ class TimetableController extends Controller
             ->where('status', 'enrolled')
             ->get();
 
+        // Collect course IDs and semester IDs from enrolled sections
+        $enrolledCourseIds   = $enrolledCourses->pluck('teacherCourse.course_id')->filter()->unique()->toArray();
+        $enrolledSemesterIds = $enrolledCourses->pluck('teacherCourse.semester_id')->filter()->unique()->toArray();
+
+        // Fetch Teaching Assistant sections for the same courses in the same semesters
+        $taSections = [];
+        if (!empty($enrolledCourseIds) && !empty($enrolledSemesterIds)) {
+            $taSections = TeacherCourse::with(['course', 'teacher.user'])
+                ->whereIn('course_id', $enrolledCourseIds)
+                ->whereIn('semester_id', $enrolledSemesterIds)
+                // Note: 'teacher' on TeacherCourse is already the FacultyMember model
+                ->whereHas('teacher', function ($q) {
+                    $q->where('employment_type', 'teaching assistant');
+                })
+                ->get();
+        }
+
+
         // Organize the schedule by day of the week
         $schedule = [
             'Sunday' => [],
@@ -54,14 +72,37 @@ class TimetableController extends Controller
             }
 
             $schedule[$day][] = [
-                'course_code'  => $tc->course->code ?? '',
-                'course_name'  => $tc->course->title ?? '',
-                'instructor'   => $tc->teacher->user->name ?? '',
-                'room'         => $tc->room ?? 'TBA',
-                'time'         => $tc->schedule ? Carbon::parse($tc->schedule)->format('H:i') : 'TBA',
-                'duration'     => $tc->getDurationInMinutes(),
-                'session_type' => ucfirst($tc->session_type ?? 'Lecture'),
-                'section'      => $tc->section ?? '',
+                'course_code'     => $tc->course->code ?? '',
+                'course_name'     => $tc->course->title ?? '',
+                'instructor'      => $tc->teacher->user->name ?? '',
+                'room'            => $tc->room ?? 'TBA',
+                'time'            => $tc->schedule ? Carbon::parse($tc->schedule)->format('H:i') : 'TBA',
+                'duration'        => $tc->getDurationInMinutes(),
+                'session_type'    => ucfirst($tc->session_type ?? 'Lecture'),
+                'section'         => $tc->section ?? '',
+                'instructor_type' => 'professor',
+            ];
+        }
+
+        // Append Teaching Assistant sections for enrolled courses (auto-added to timetable)
+        foreach ($taSections as $tc) {
+            if (!$tc->day) continue;
+
+            $day = ucfirst(strtolower($tc->day));
+            if (!isset($schedule[$day])) {
+                $schedule[$day] = [];
+            }
+
+            $schedule[$day][] = [
+                'course_code'     => $tc->course->code ?? '',
+                'course_name'     => $tc->course->title ?? '',
+                'instructor'      => $tc->teacher->user->name ?? '',
+                'room'            => $tc->room ?? 'TBA',
+                'time'            => $tc->schedule ? Carbon::parse($tc->schedule)->format('H:i') : 'TBA',
+                'duration'        => $tc->getDurationInMinutes(),
+                'session_type'    => ucfirst($tc->session_type ?? 'Tutorial'),
+                'section'         => $tc->section ?? '',
+                'instructor_type' => 'teaching_assistant',
             ];
         }
 
