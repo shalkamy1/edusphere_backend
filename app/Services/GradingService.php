@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Grade;
 use App\Models\GradeComponent;
+use App\Models\Student;
 use App\Models\StudentCourse;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -210,10 +211,46 @@ class GradingService
             'status' => $result['passed'] ? 'completed' : 'failed',
         ]);
 
+        // Recalculate credit hours and level for the student after every finalization
+        $this->updateStudentLevelAndCredits($studentCourse->student_id);
+
         return $studentCourse->fresh([
             'grades.gradeComponent',
             'teacherCourse.course',
             'student',
+        ]);
+    }
+
+    /**
+     * Recalculate a student's completed credit hours and academic level.
+     *
+     * Level thresholds (based on completed credit hours):
+     *  - Level 1 (Freshman):  0  – 33  hours
+     *  - Level 2 (Sophomore): 34 – 70  hours
+     *  - Level 3 (Junior):    71 – 106 hours
+     *  - Level 4 (Senior):    107+     hours
+     */
+    public function updateStudentLevelAndCredits(int $studentId): void
+    {
+        // Sum credit hours of every course the student has PASSED (status = completed)
+        $completedCredits = StudentCourse::where('student_id', $studentId)
+            ->where('status', 'completed')
+            ->join('teacher_courses', 'student_courses.teacher_course_id', '=', 'teacher_courses.id')
+            ->join('courses', 'teacher_courses.course_id', '=', 'courses.id')
+            ->sum('courses.credit_hours');
+
+        $completedCredits = (int) $completedCredits;
+
+        $level = match (true) {
+            $completedCredits >= 107 => 4,
+            $completedCredits >= 71  => 3,
+            $completedCredits >= 34  => 2,
+            default                  => 1,
+        };
+
+        Student::where('id', $studentId)->update([
+            'credit_hours' => $completedCredits,
+            'level'        => $level,
         ]);
     }
 

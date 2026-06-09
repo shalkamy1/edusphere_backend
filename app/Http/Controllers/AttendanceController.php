@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Attendance;
 use App\Models\AttendanceSession;
+use App\Models\Student;
 use App\Models\StudentCourse;
 use App\Models\TeacherCourse;
 use Illuminate\Http\Request;
@@ -148,7 +149,49 @@ class AttendanceController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Attendance recorded successfully.',
-            'data' => clone $attendance->load('session.teacherCourse.course'),
+            'data' => $attendance->load('session.teacherCourse.course.programs', 'session.teacherCourse.teacher.user'),
+        ]);
+    }
+
+    /**
+     * Get the authenticated student's personal attendance history.
+     */
+    public function getStudentAttendance(Request $request): JsonResponse
+    {
+        /** @var \App\Models\User $user */
+        $user = auth()->user();
+        $user->load('student');
+
+        if (!$user->student) {
+            return response()->json(['message' => 'Only students can view attendance records.'], 403);
+        }
+
+        $student = $user->student;
+
+        $records = Attendance::with([
+                'session.teacherCourse.course',
+                'session.teacherCourse.teacher.user',
+            ])
+            ->where('student_id', $student->id)
+            ->orderByDesc('created_at')
+            ->get()
+            ->map(function ($record) {
+                $tc = $record->session->teacherCourse ?? null;
+                return [
+                    'id'           => $record->id,
+                    'status'       => $record->status,
+                    'recorded_at'  => $record->created_at,
+                    'session_date' => optional($record->session->date)->toDateString(),
+                    'course_code'  => $tc?->course?->code,
+                    'course_name'  => $tc?->course?->name,
+                    'room'         => $tc?->room,
+                    'instructor'   => $tc?->teacher?->user?->name,
+                ];
+            });
+
+        return response()->json([
+            'success' => true,
+            'data'    => $records,
         ]);
     }
 }

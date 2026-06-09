@@ -36,6 +36,7 @@ class AuthenticatedSessionController extends Controller
             $user->load('student');
             if ($user->student) {
                 $userData['student_id'] = $user->student->id;
+                $userData['student_code'] = $user->student->code;
             }
         }
 

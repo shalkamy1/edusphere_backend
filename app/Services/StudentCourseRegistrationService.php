@@ -53,12 +53,28 @@ class StudentCourseRegistrationService
             $this->validateNoScheduleConflict($studentId, $teacherCourse);
             $this->validateCreditLimit($studentId, $teacherCourse->course, $teacherCourse->semester);
 
-            // All validations passed — create enrollment
+            // If the student previously failed this course, delete the old enrollment
+            // (and its grades) so the new attempt starts completely fresh.
+            $failedEnrollments = StudentCourse::where('student_id', $studentId)
+                ->where('status', 'failed')
+                ->whereHas('teacherCourse', function ($query) use ($teacherCourse) {
+                    $query->where('course_id', $teacherCourse->course_id);
+                })
+                ->get();
+
+            foreach ($failedEnrollments as $failedEnrollment) {
+                // Delete component grades linked to this enrollment
+                $failedEnrollment->grades()->delete();
+                // Delete the enrollment itself
+                $failedEnrollment->delete();
+            }
+
+            // All validations passed — create fresh enrollment
             return StudentCourse::create([
-                'student_id'       => $studentId,
+                'student_id'        => $studentId,
                 'teacher_course_id' => $teacherCourseId,
-                'status'           => 'enrolled',
-                'registered_at'    => now(),
+                'status'            => 'enrolled',
+                'registered_at'     => now(),
             ]);
         });
     }
@@ -90,7 +106,8 @@ class StudentCourseRegistrationService
     {
         $targetSection = TeacherCourse::findOrFail($teacherCourseId);
 
-        // Check if student is enrolled in or has completed the SAME COURSE (regardless of section/semester)
+        // Block only if student is currently enrolled in OR has already completed (passed) the same course.
+        // A 'failed' status allows the student to re-register and retake the course.
         $existing = StudentCourse::where('student_id', $studentId)
             ->whereIn('status', ['enrolled', 'completed'])
             ->whereHas('teacherCourse', function ($query) use ($targetSection) {
@@ -331,7 +348,8 @@ class StudentCourseRegistrationService
             ->unique()
             ->toArray();
 
-        // 4. Pre-fetch ALL courses they are currently enrolled/completed in (to avoid duplicates) ONCE
+        // 4. Pre-fetch ALL courses they are currently enrolled/completed in (to avoid duplicates) ONCE.
+        // NOTE: 'failed' is intentionally excluded — students who failed may re-register.
         $alreadyTakenCourseIds = StudentCourse::where('student_id', $studentId)
             ->whereIn('status', ['enrolled', 'registered', 'completed'])
             ->join('teacher_courses', 'student_courses.teacher_course_id', '=', 'teacher_courses.id')

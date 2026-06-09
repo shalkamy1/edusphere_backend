@@ -22,6 +22,7 @@ class ProfileController extends Controller
         if ($user->student) {
             $studentData = [
                 'id'             => $user->student->id,
+                'code'           => $user->student->code,
                 'level'          => $user->student->level,
                 'credit_hours'   => $user->student->credit_hours,
                 'program'        => $user->student->program?->name ?? 'N/A',

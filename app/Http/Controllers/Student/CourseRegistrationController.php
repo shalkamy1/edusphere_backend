@@ -87,7 +87,8 @@ class CourseRegistrationController extends Controller
             ->unique()
             ->toArray();
 
-        // Pre-fetch: currently enrolled/completed course IDs to prevent re-registration (1 query)
+        // Pre-fetch: currently enrolled/completed (passed) course IDs to prevent re-registration.
+        // NOTE: 'failed' is intentionally excluded so that students who failed can re-register.
         $enrolledOrCompletedCourseIds = \App\Models\StudentCourse::where('student_id', $studentId)
             ->whereIn('status', ['enrolled', 'completed'])
             ->join('teacher_courses', 'student_courses.teacher_course_id', '=', 'teacher_courses.id')

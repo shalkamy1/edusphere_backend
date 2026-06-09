@@ -21,7 +21,7 @@ return [
 
     'allowed_origins' => [env('FRONTEND_URL', 'http://localhost:5173'), 'http://localhost:5173', 'http://localhost:5174', 'http://localhost:5175'],
 
-    'allowed_origins_patterns' => [],
+    'allowed_origins_patterns' => ['#^http://127\.0\.0\.1:\d+$#', '#^http://localhost:\d+$#'],
 
     'allowed_headers' => ['*'],
 

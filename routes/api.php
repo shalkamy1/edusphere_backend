@@ -195,6 +195,9 @@ Route::prefix('v1')->group(function () {
             Route::get('/requests', [\App\Http\Controllers\Student\ServiceRequestController::class, 'index']);
             Route::post('/requests', [\App\Http\Controllers\Student\ServiceRequestController::class, 'store']);
 
+            // Attendance History
+            Route::get('/attendance', [AttendanceController::class, 'getStudentAttendance']);
+
             // Warnings
             Route::get('/warnings', [\App\Http\Controllers\Student\WarningController::class, 'index']);
         });
@@ -225,5 +228,8 @@ Route::prefix('v1')->group(function () {
 
             // Admin uploading picture for a user
             Route::post('users/{user}/profile-picture', [UserController::class, 'uploadProfilePictureForUser']);
+
+            // Warning Notifications
+            Route::post('students/{student}/send-warning', [\App\Http\Controllers\Admin\WarningNotificationController::class, 'send']);
         });
 });

@@ -221,6 +221,12 @@ class GradeController extends Controller
     {
         $cgpaData = $this->gpaService->calculateCgpa($student->id);
 
+        // Add total_required_credits so the frontend can display progress accurately.
+        // credit_hours on the student record tracks completed/earned credits.
+        // Standard graduation requirement is 120 credit hours.
+        $cgpaData['earned_credits']         = $student->credit_hours ?? $cgpaData['total_credits'];
+        $cgpaData['total_required_credits'] = 120;
+
         return response()->json([
             'success' => true,
             'data'    => $cgpaData,

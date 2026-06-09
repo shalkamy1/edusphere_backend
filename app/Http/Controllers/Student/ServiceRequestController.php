@@ -50,12 +50,18 @@ class ServiceRequestController extends Controller
         $validated = $request->validate([
             'request_type' => 'required|string|max:255',
             'details'      => 'required|string',
+            'attachment'   => 'nullable|file|mimes:jpeg,png,jpg,pdf|max:5120',
         ]);
 
         $validated['student_id'] = $user->student->id;
         $validated['status'] = 'pending';
 
         $studentRequest = StudentRequest::create($validated);
+        
+        if ($request->hasFile('attachment')) {
+            $studentRequest->addMediaFromRequest('attachment')->toMediaCollection('attachments');
+        }
+
         $studentRequest->load('studentAffair.user');
 
         return response()->json([
