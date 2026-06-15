@@ -54,10 +54,14 @@ class SemesterController extends Controller
      */
     public function store(Request $request): JsonResponse
     {
+        if ($request->has('type')) {
+            $request->merge(['type' => ucfirst(strtolower($request->type))]);
+        }
+
         try {
             $validated = $request->validate([
                 'name' => 'required|string|max:255',
-                'type' => 'required|in:fall,spring,summer',
+                'type' => 'required|in:Fall,Spring,Summer',
                 'academic_year' => [
                     'required',
                     'string',
@@ -106,9 +110,13 @@ class SemesterController extends Controller
      */
     public function update(Request $request, Semester $semester): JsonResponse
     {
+        if ($request->has('type')) {
+            $request->merge(['type' => ucfirst(strtolower($request->type))]);
+        }
+
         $validated = $request->validate([
             'name' => 'sometimes|required|string|max:255',
-            'type' => 'sometimes|required|in:fall,spring,summer',
+            'type' => 'sometimes|required|in:Fall,Spring,Summer',
             'academic_year' => [
                 'sometimes',
                 'required',
