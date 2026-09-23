@@ -13,6 +13,8 @@ use Laravel\Ai\Contracts\HasTools;
 use Laravel\Ai\Promptable;
 
 #[Provider('gemini')]
+#[Model('gemini-2.0-flash')]
+#[Timeout(120)]
 
 class AcademicAdvisorAgent implements Agent, Conversational, HasTools
 {

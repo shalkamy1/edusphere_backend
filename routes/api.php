@@ -67,6 +67,8 @@ Route::post('/reset-password', [NewPasswordController::class, 'store'])
 
 Route::prefix('v1')->group(function () {
 
+    Route::get('media/{path}', [UserController::class, 'serveMedia'])->where('path', '.*');
+
     /*
     |--------------------------------------------------------------------------
     | Current User Route

@@ -65,7 +65,7 @@ class UserController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email',
             'password' => 'required|string|min:8',
-            'role' => 'required|string|in:student,faculty_member,student_affair,admin',
+            'role' => 'required|string|exists:roles,name',
         ]);
 
         $user = DB::transaction(function () use ($validated) {
@@ -113,7 +113,7 @@ class UserController extends Controller
             'name' => 'sometimes|string|max:255',
             'email' => ['sometimes', 'email', Rule::unique('users')->ignore($user->id)],
             'password' => 'sometimes|string|min:8',
-            'role' => 'sometimes|string|in:student,faculty_member,student_affair,admin',
+            'role' => 'sometimes|string|exists:roles,name',
         ]);
 
         DB::transaction(function () use ($user, $validated) {
@@ -189,5 +189,19 @@ class UserController extends Controller
             'message' => 'Profile picture uploaded successfully for user',
             'url' => $media->getUrl(),
         ]);
+    }
+
+    /**
+     * Serve static media files from local storage through Laravel to apply CORS.
+     */
+    public function serveMedia($path)
+    {
+        $fullPath = storage_path('app/public/' . $path);
+        
+        if (!file_exists($fullPath)) {
+            abort(404);
+        }
+
+        return response()->file($fullPath);
     }
 }

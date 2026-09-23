@@ -1,1 +1,10 @@
 *.sqlite*
+data/
+seed_data/
+seeders/data/
+seeders/*.json
+seeders/*.csv
+seeders/*.xlsx
+seeders/*.sql
+seeders/*.dump
+

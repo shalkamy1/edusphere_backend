@@ -121,6 +121,12 @@ return [
             'key' => env('OPENROUTER_API_KEY'),
         ],
 
+        'agentrouter' => [
+            'driver' => 'openai',
+            'key' => env('AGENTROUTER_API_KEY'),
+            'url' => env('AGENTROUTER_URL', 'https://agentrouter.org/v1'),
+        ],
+
         'voyageai' => [
             'driver' => 'voyageai',
             'key' => env('VOYAGEAI_API_KEY'),

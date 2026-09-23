@@ -26,7 +26,11 @@ class AuthenticatedSessionController extends Controller
 
         $userData = $user->toArray();
         $userData['role'] = $roleName;
-        
+
+        // Include all permission names for this user (via their role)
+        // This allows the frontend to dynamically filter the sidebar for custom roles
+        $userData['permissions'] = $user->getAllPermissions()->pluck('name')->values()->toArray();
+
         if ($roleName === 'faculty_member') {
             $user->load('facultyMember');
             if ($user->facultyMember) {

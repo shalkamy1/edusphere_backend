@@ -22,3 +22,14 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Seeders Data
+/database/data/
+/database/seed_data/
+/database/seeders/data/
+database/seeders/*.json
+database/seeders/*.csv
+database/seeders/*.xlsx
+database/seeders/*.sql
+database/seeders/*.dump
+
