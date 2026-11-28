@@ -35,3 +35,16 @@ database/seeders/*.sql
 database/seeders/*.dump
 
 
+
+# Local scratch: timetable source data, one-off scripts and debug output
+/tables.json
+/out.md
+/parse_docx.py
+/apply_rooms.py
+/check_*.php
+/test_*.php
+/output.txt
+/routes.txt
+/tmp/
+/count())
+/toArray())
