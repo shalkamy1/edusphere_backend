@@ -2,7 +2,7 @@
 
 REST API and real-time backend for EduSphere, a university management system that covers academic life from course registration to the final transcript, with an AI academic advisor built on Google Gemini.
 
-EduSphere was built as a graduation project for the Faculty of Management, Economics and Business Technology at the Egyptian Russian University (ERU). This repository is the Laravel backend. The web client lives in a separate repository (see [Related repository](#related-repository)).
+EduSphere was built as a graduation project for the Faculty of Management, Economics and Business Technology at the Egyptian Russian University (ERU). This repository is the Laravel backend. The admin panel lives in a separate repository (see [Related repository](#related-repository)), and the user portal was built by another developer.
 
 ---
 
@@ -299,7 +299,7 @@ The test suite uses an in-memory SQLite database (see `phpunit.xml`). It current
 
 ## Related repository
 
-- Frontend (React + TypeScript web client): [shalkamy1/universe-animated](https://github.com/shalkamy1/universe-animated)
+- Admin panel (React + TypeScript): [shalkamy1/app](https://github.com/shalkamy1/app)
 
 ## Author
 
